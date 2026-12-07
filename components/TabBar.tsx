@@ -3,8 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// Fase 1: alleen Paspoort en Profiel. Outfits, Shop en Check volgen in latere fases.
+// Outfits en Check volgen in latere fases.
 const TABS = [
+  {
+    href: "/shop",
+    label: "Shop",
+    icon: (
+      <>
+        <path d="M5 8h14l-1 12H6Z" />
+        <path d="M9 8a3 3 0 0 1 6 0" />
+      </>
+    ),
+  },
   {
     href: "/paspoort",
     label: "Paspoort",

@@ -84,6 +84,12 @@ export function deltaE(hex1: string, hex2: string): number {
   );
 }
 
+/** Delta E 1976: de rechte afstand in CIELAB. De drempels van de shop-matching (15 en 24) gaan hiervan uit. */
+export function deltaE76(hex1: string, hex2: string): number {
+  const a = hexToLab(hex1), b = hexToLab(hex2);
+  return Math.hypot(a.L - b.L, a.a - b.a, a.b - b.b);
+}
+
 /** Kleinste afstand van een kleur tot een lijst kleuren. */
 export function nearest(hex: string, list: string[]): number {
   return list.reduce((min, h) => Math.min(min, deltaE(hex, h)), Infinity);

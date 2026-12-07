@@ -17,6 +17,15 @@ Je kleuranalyse, elke dag bij je. Zie `CLAUDE.md` voor het plan en `brand/` voor
 - Het paspoort schakelt tussen je beste kleuren en je hele palet, ingedeeld per kleurgroep. Het hele palet bevat ook kleuren uit je zusterseizoenen die bij jou passen. Daarnaast een seizoenswiel en een uitgebreide vermijdlijst.
 - Kleurberekeningen (Delta E, kleurgroepen) staan in `lib/color.ts`, het seizoenswiel en de drempels in `lib/wheel.ts`.
 
+## Fase 3: wat er staat
+
+- Een shop (`/shop`) met categorieën, zoeken, sorteren op beste match of laagste prijs, het filter "Alleen in mijn palet" en per product de prijzen van alle shops, de goedkoopste bovenaan.
+- Je ziet alleen categorieën die bij je antwoorden passen (dames, heren of allebei, en niets wat je nooit draagt), binnen je budget.
+- Producten komen voorlopig uit voorbeeldfeeds van drie verzonnen shops (`lib/feeds/sample.ts`). Een echte feed van Daisycon, TradeTracker of Awin wordt een nieuw bestand in `lib/feeds/` met dezelfde vorm (`lib/feeds/types.ts`).
+- De import (`lib/catalog.ts`) zet de categorie van de shop om naar onze categorie, koppelt de kleurnaam aan een kleurcode via `data/color-names.json` en voegt hetzelfde artikel bij verschillende shops samen op EAN. Hij draait vanzelf opnieuw als de laatste import ouder is dan een dag.
+- Matching (`lib/match.ts`): past, twijfel of past niet, met de drempels uit `data/match-settings.json`. Wijkt de foto sterk af van de kleurnaam, dan wint de foto en wordt "past" "twijfel". Sieraden gaan op metaal.
+- Kleurnamen toevoegen of aanpassen kan in `data/color-names.json`, de drempels in `data/match-settings.json`.
+
 ## Een nieuwe versie ophalen
 
 Open je codespace, klik links op Source Control en klik op **Sync Changes** (Nederlands: Wijzigingen synchroniseren). Draait de app al, dan zie je de nieuwe versie na het verversen van de pagina.

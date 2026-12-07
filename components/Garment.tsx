@@ -46,6 +46,30 @@ const SHAPES = {
       <path className="ln" d="M50 34V86M31 12 41 44 50 34M69 12 59 44 50 34" />
     </>
   ),
+  dress: (
+    <>
+      <path d="M38 8H44Q50 18 56 8H62L64 36 80 90H20L36 36Z" />
+      <path className="ln" d="M36 36H64" />
+    </>
+  ),
+  shoe: (
+    <>
+      <path d="M10 60V72H90Q92 62 81 58L58 52 42 38 27 40 22 56Z" />
+      <path className="ln" d="M10 66H90" />
+    </>
+  ),
+  bag: (
+    <>
+      <path d="M20 40H80L85 86H15Z" />
+      <path className="ln" d="M36 40Q36 16 50 16Q64 16 64 40" />
+    </>
+  ),
+  jewel: (
+    <>
+      <path className="ln" d="M24 14Q50 70 76 14" strokeWidth="2.5" />
+      <circle cx="50" cy="56" r="9" />
+    </>
+  ),
   boot: (
     <>
       <path d="M30 10H52V58L82 64Q92 68 90 80H26Z" />

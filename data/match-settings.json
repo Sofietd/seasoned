@@ -1,0 +1,6 @@
+{
+  "_uitleg": "Drempels voor de kleurmatching in Delta E (CIE76), zoals in het prototype. Past: dichtste paletkleur onder 'past' en dichter dan elke vermijdkleur. Twijfel: onder 'twijfel'. Foto en kleurnaam wijken te veel af boven 'fotoAfwijking'.",
+  "past": 15,
+  "twijfel": 24,
+  "fotoAfwijking": 25
+}

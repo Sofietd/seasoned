@@ -1,0 +1,527 @@
+[
+ {
+  "name": "Cherry Blossom",
+  "lang": "en",
+  "hex": "#F4C2CB"
+ },
+ {
+  "name": "Blush",
+  "lang": "en",
+  "hex": "#E8B4AE"
+ },
+ {
+  "name": "Dusty Rose",
+  "lang": "en",
+  "hex": "#C9969A"
+ },
+ {
+  "name": "Powder Pink",
+  "lang": "en",
+  "hex": "#F2CDD3"
+ },
+ {
+  "name": "Fuchsia",
+  "lang": "en",
+  "hex": "#E0218A"
+ },
+ {
+  "name": "Hot Pink",
+  "lang": "en",
+  "hex": "#FF3E96"
+ },
+ {
+  "name": "Raspberry",
+  "lang": "en",
+  "hex": "#B3274E"
+ },
+ {
+  "name": "Burgundy",
+  "lang": "en",
+  "hex": "#7A1F33"
+ },
+ {
+  "name": "Wine",
+  "lang": "en",
+  "hex": "#6E1E35"
+ },
+ {
+  "name": "Cherry Red",
+  "lang": "en",
+  "hex": "#C21E2E"
+ },
+ {
+  "name": "Tomato",
+  "lang": "en",
+  "hex": "#E2492F"
+ },
+ {
+  "name": "Coral",
+  "lang": "en",
+  "hex": "#F27A5E"
+ },
+ {
+  "name": "Terracotta",
+  "lang": "en",
+  "hex": "#C46A4A"
+ },
+ {
+  "name": "Rust",
+  "lang": "en",
+  "hex": "#A84A24"
+ },
+ {
+  "name": "Brick",
+  "lang": "en",
+  "hex": "#8E3B2B"
+ },
+ {
+  "name": "Burnt Orange",
+  "lang": "en",
+  "hex": "#CC5A1F"
+ },
+ {
+  "name": "Apricot",
+  "lang": "en",
+  "hex": "#F7B184"
+ },
+ {
+  "name": "Peach",
+  "lang": "en",
+  "hex": "#F6C3A4"
+ },
+ {
+  "name": "Mustard",
+  "lang": "en",
+  "hex": "#CFA22E"
+ },
+ {
+  "name": "Ochre",
+  "lang": "en",
+  "hex": "#C48A1C"
+ },
+ {
+  "name": "Butter",
+  "lang": "en",
+  "hex": "#F6E3A1"
+ },
+ {
+  "name": "Lemon",
+  "lang": "en",
+  "hex": "#F5E04B"
+ },
+ {
+  "name": "Sand",
+  "lang": "en",
+  "hex": "#DCC7A6"
+ },
+ {
+  "name": "Camel",
+  "lang": "en",
+  "hex": "#B98B5E"
+ },
+ {
+  "name": "Tan",
+  "lang": "en",
+  "hex": "#C49A6C"
+ },
+ {
+  "name": "Cognac",
+  "lang": "en",
+  "hex": "#9A5A2C"
+ },
+ {
+  "name": "Chocolate",
+  "lang": "en",
+  "hex": "#5B3523"
+ },
+ {
+  "name": "Espresso",
+  "lang": "en",
+  "hex": "#3E2A20"
+ },
+ {
+  "name": "Taupe",
+  "lang": "en",
+  "hex": "#8F8073"
+ },
+ {
+  "name": "Mushroom",
+  "lang": "en",
+  "hex": "#A8998A"
+ },
+ {
+  "name": "Stone",
+  "lang": "en",
+  "hex": "#BDB3A5"
+ },
+ {
+  "name": "Oatmeal",
+  "lang": "en",
+  "hex": "#E4DACA"
+ },
+ {
+  "name": "Ecru",
+  "lang": "en",
+  "hex": "#EFE6D2"
+ },
+ {
+  "name": "Cream",
+  "lang": "en",
+  "hex": "#F4ECDC"
+ },
+ {
+  "name": "Ivory",
+  "lang": "en",
+  "hex": "#F8F2E4"
+ },
+ {
+  "name": "Off White",
+  "lang": "en",
+  "hex": "#F3F1EC"
+ },
+ {
+  "name": "Optical White",
+  "lang": "en",
+  "hex": "#FFFFFF"
+ },
+ {
+  "name": "Light Grey",
+  "lang": "en",
+  "hex": "#C9CACC"
+ },
+ {
+  "name": "Grey Melange",
+  "lang": "en",
+  "hex": "#9C9D9F"
+ },
+ {
+  "name": "Charcoal",
+  "lang": "en",
+  "hex": "#3C3F44"
+ },
+ {
+  "name": "Black",
+  "lang": "en",
+  "hex": "#111111"
+ },
+ {
+  "name": "Navy",
+  "lang": "en",
+  "hex": "#1F2B4D"
+ },
+ {
+  "name": "Midnight Blue",
+  "lang": "en",
+  "hex": "#1C2340"
+ },
+ {
+  "name": "Cobalt",
+  "lang": "en",
+  "hex": "#1F4FB3"
+ },
+ {
+  "name": "Royal Blue",
+  "lang": "en",
+  "hex": "#2A4BB8"
+ },
+ {
+  "name": "Cornflower",
+  "lang": "en",
+  "hex": "#7C98D2"
+ },
+ {
+  "name": "Sky Blue",
+  "lang": "en",
+  "hex": "#9CC7E8"
+ },
+ {
+  "name": "Powder Blue",
+  "lang": "en",
+  "hex": "#B9D2E8"
+ },
+ {
+  "name": "Ice Blue",
+  "lang": "en",
+  "hex": "#CFE3F0"
+ },
+ {
+  "name": "Denim Blue",
+  "lang": "en",
+  "hex": "#4F6E91"
+ },
+ {
+  "name": "Petrol",
+  "lang": "en",
+  "hex": "#1F5E66"
+ },
+ {
+  "name": "Teal",
+  "lang": "en",
+  "hex": "#1C7C7D"
+ },
+ {
+  "name": "Turquoise",
+  "lang": "en",
+  "hex": "#2CB4AE"
+ },
+ {
+  "name": "Aqua",
+  "lang": "en",
+  "hex": "#8FD3D0"
+ },
+ {
+  "name": "Mint",
+  "lang": "en",
+  "hex": "#A9DCC6"
+ },
+ {
+  "name": "Sage",
+  "lang": "en",
+  "hex": "#A3AF8E"
+ },
+ {
+  "name": "Olive",
+  "lang": "en",
+  "hex": "#6E6B34"
+ },
+ {
+  "name": "Khaki",
+  "lang": "en",
+  "hex": "#8E8556"
+ },
+ {
+  "name": "Moss",
+  "lang": "en",
+  "hex": "#657148"
+ },
+ {
+  "name": "Forest Green",
+  "lang": "en",
+  "hex": "#2F5A3B"
+ },
+ {
+  "name": "Emerald",
+  "lang": "en",
+  "hex": "#0F7A52"
+ },
+ {
+  "name": "Bottle Green",
+  "lang": "en",
+  "hex": "#1D4B37"
+ },
+ {
+  "name": "Kelly Green",
+  "lang": "en",
+  "hex": "#2AA34A"
+ },
+ {
+  "name": "Lime",
+  "lang": "en",
+  "hex": "#B9D24A"
+ },
+ {
+  "name": "Lavender",
+  "lang": "en",
+  "hex": "#BFAFDD"
+ },
+ {
+  "name": "Lilac",
+  "lang": "en",
+  "hex": "#C9A9D6"
+ },
+ {
+  "name": "Mauve",
+  "lang": "en",
+  "hex": "#A87F94"
+ },
+ {
+  "name": "Plum",
+  "lang": "en",
+  "hex": "#5E2A4D"
+ },
+ {
+  "name": "Aubergine",
+  "lang": "en",
+  "hex": "#45233D"
+ },
+ {
+  "name": "Purple",
+  "lang": "en",
+  "hex": "#5E2C8A"
+ },
+ {
+  "name": "Violet",
+  "lang": "en",
+  "hex": "#7A4FC8"
+ },
+ {
+  "name": "Periwinkle",
+  "lang": "en",
+  "hex": "#9FA6DB"
+ },
+ {
+  "name": "Lichtroze",
+  "lang": "nl",
+  "hex": "#F3C9D0"
+ },
+ {
+  "name": "Oudroze",
+  "lang": "nl",
+  "hex": "#C99A9B"
+ },
+ {
+  "name": "Beige",
+  "lang": "nl",
+  "hex": "#D8C6A8"
+ },
+ {
+  "name": "Kaki",
+  "lang": "nl",
+  "hex": "#8B8460"
+ },
+ {
+  "name": "Bordeaux",
+  "lang": "nl",
+  "hex": "#6F1D32"
+ },
+ {
+  "name": "Okergeel",
+  "lang": "nl",
+  "hex": "#C68B21"
+ },
+ {
+  "name": "Zeegroen",
+  "lang": "nl",
+  "hex": "#7FB7A4"
+ },
+ {
+  "name": "Steenrood",
+  "lang": "nl",
+  "hex": "#9C3A2B"
+ },
+ {
+  "name": "Lichtblauw",
+  "lang": "nl",
+  "hex": "#A9C9E6"
+ },
+ {
+  "name": "Donkerblauw",
+  "lang": "nl",
+  "hex": "#1E2A4A"
+ },
+ {
+  "name": "Groen",
+  "lang": "nl",
+  "hex": "#3C8A4E"
+ },
+ {
+  "name": "Rood",
+  "lang": "nl",
+  "hex": "#C4202E"
+ },
+ {
+  "name": "Wit",
+  "lang": "nl",
+  "hex": "#FFFFFF"
+ },
+ {
+  "name": "Zwart",
+  "lang": "nl",
+  "hex": "#111111"
+ },
+ {
+  "name": "Bruin",
+  "lang": "nl",
+  "hex": "#6A4630"
+ },
+ {
+  "name": "Grijs",
+  "lang": "nl",
+  "hex": "#8E8F91"
+ },
+ {
+  "name": "Roze",
+  "lang": "nl",
+  "hex": "#F2B6C6"
+ },
+ {
+  "name": "Lila",
+  "lang": "nl",
+  "hex": "#C9A9D6"
+ },
+ {
+  "name": "Paars",
+  "lang": "nl",
+  "hex": "#5E2C8A"
+ },
+ {
+  "name": "Oranje",
+  "lang": "nl",
+  "hex": "#E8742A"
+ },
+ {
+  "name": "Geel",
+  "lang": "nl",
+  "hex": "#F2D04B"
+ },
+ {
+  "name": "Blauw",
+  "lang": "nl",
+  "hex": "#2F5DA8"
+ },
+ {
+  "name": "Marine",
+  "lang": "nl",
+  "hex": "#1F2B4D"
+ },
+ {
+  "name": "Olijfgroen",
+  "lang": "nl",
+  "hex": "#6E6B34"
+ },
+ {
+  "name": "Antraciet",
+  "lang": "nl",
+  "hex": "#3C3F44"
+ },
+ {
+  "name": "Gebroken wit",
+  "lang": "nl",
+  "hex": "#F3F1EC"
+ },
+ {
+  "name": "Koraal",
+  "lang": "nl",
+  "hex": "#F27A5E"
+ },
+ {
+  "name": "Mosterd",
+  "lang": "nl",
+  "hex": "#CFA22E"
+ },
+ {
+  "name": "Roest",
+  "lang": "nl",
+  "hex": "#A84A24"
+ },
+ {
+  "name": "Zand",
+  "lang": "nl",
+  "hex": "#DCC7A6"
+ },
+ {
+  "name": "Lichtgrijs",
+  "lang": "nl",
+  "hex": "#C9CACC"
+ },
+ {
+  "name": "Donkergroen",
+  "lang": "nl",
+  "hex": "#1D4B37"
+ },
+ {
+  "name": "Wijnrood",
+  "lang": "nl",
+  "hex": "#6E1E35"
+ }
+]
