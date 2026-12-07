@@ -3,6 +3,7 @@ import { randomBytes, randomUUID, scrypt as scryptCb, timingSafeEqual } from "cr
 import { promisify } from "util";
 import { cookies } from "next/headers";
 import { readTable, writeTable } from "./localdb";
+import type { Answers } from "./answers";
 
 const scrypt = promisify(scryptCb) as (pw: string, salt: string, len: number) => Promise<Buffer>;
 
@@ -17,6 +18,8 @@ export type Profile = {
   season: string | null;
   source: "eigen_opgave" | "analist";
   updated_at: string;
+  /** Leeg zolang de vragenlijst nog niet is ingevuld. */
+  answers?: Omit<Answers, "season">;
 };
 
 const normEmail = (e: string) => e.trim().toLowerCase();
@@ -86,12 +89,17 @@ export async function getProfile(userId: string): Promise<Profile | null> {
   return profiles.find((p) => p.user_id === userId) ?? null;
 }
 
-export async function saveSeason(userId: string, season: string) {
+/** Bewaart de antwoorden uit de vragenlijst. Het seizoen staat apart, zoals in het datamodel. */
+export async function saveAnswers(userId: string, answers: Answers) {
   const profiles = await readTable<Profile>("profiles");
-  const rest = profiles.filter((p) => p.user_id !== userId);
   const prev = profiles.find((p) => p.user_id === userId);
-  await writeTable("profiles", [
-    ...rest,
-    { user_id: userId, source: prev?.source ?? "eigen_opgave", season, updated_at: new Date().toISOString() },
-  ]);
+  const { season, ...rest } = answers;
+  const next: Profile = {
+    user_id: userId,
+    source: prev?.source ?? "eigen_opgave",
+    season,
+    answers: rest,
+    updated_at: new Date().toISOString(),
+  };
+  await writeTable("profiles", [...profiles.filter((p) => p.user_id !== userId), next]);
 }

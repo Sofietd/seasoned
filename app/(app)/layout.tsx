@@ -9,7 +9,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const user = await currentUser();
   if (!user) redirect("/inloggen");
   const season = getSeason((await getProfile(user.id))?.season);
-  if (!season) redirect("/seizoen");
+  if (!season) redirect("/vragenlijst");
 
   return (
     <>

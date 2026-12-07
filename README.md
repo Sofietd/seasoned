@@ -9,6 +9,18 @@ Je kleuranalyse, elke dag bij je. Zie `CLAUDE.md` voor het plan en `brand/` voor
 - Je kunt een account maken, inloggen en uitloggen, je seizoen kiezen en je paspoort zien.
 - Accounts worden voorlopig als bestanden in de map `.data/` bewaard, in je werkplek. Supabase vervangt dit later. Daarvoor hoeven alleen `lib/auth.ts` en `lib/localdb.ts` te veranderen.
 
+## Fase 2: wat er staat
+
+- Een vragenlijst van 9 stappen (`components/Quiz.tsx`, adres `/vragenlijst`): seizoen, voor wie, stijl, gelegenheden, pasvorm en maat, budget, wat je nooit draagt en wat je al hebt.
+- De antwoorden worden in je account bewaard (`saveAnswers` in `app/actions.ts`). Op een ander toestel inloggen geeft dezelfde antwoorden.
+- In het profiel tik je op een regel om dat ene antwoord aan te passen.
+- Het paspoort schakelt tussen je beste kleuren en je hele palet, ingedeeld per kleurgroep. Het hele palet bevat ook kleuren uit je zusterseizoenen die bij jou passen. Daarnaast een seizoenswiel en een uitgebreide vermijdlijst.
+- Kleurberekeningen (Delta E, kleurgroepen) staan in `lib/color.ts`, het seizoenswiel en de drempels in `lib/wheel.ts`.
+
+## Een nieuwe versie ophalen
+
+Open je codespace, klik links op Source Control en klik op **Sync Changes** (Nederlands: Wijzigingen synchroniseren). Draait de app al, dan zie je de nieuwe versie na het verversen van de pagina.
+
 ## Openen in GitHub Codespaces (gratis)
 
 Codespaces is een computer in de cloud met alles al geïnstalleerd. Op je eigen laptop installeer je niets.

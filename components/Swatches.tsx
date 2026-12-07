@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import type { Swatch } from "@/lib/seasons";
 
+type Sw = Swatch & { from?: string };
+
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 /** Raster met kleurstalen. Tik op een staal om hem schermvullend te zien. */
-export function Swatches({ colors, avoid = false }: { colors: Swatch[]; avoid?: boolean }) {
-  const [open, setOpen] = useState<Swatch | null>(null);
+export function Swatches({ colors, avoid = false }: { colors: Sw[]; avoid?: boolean }) {
+  const [open, setOpen] = useState<Sw | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -23,6 +25,7 @@ export function Swatches({ colors, avoid = false }: { colors: Swatch[]; avoid?: 
           <button key={c.hex + c.name} type="button" className="s-btn" onClick={() => setOpen(c)}>
             <b style={{ background: c.hex }} />
             <small>{cap(c.name)}</small>
+            {c.from ? <small className="from">{c.from}</small> : null}
           </button>
         ))}
       </div>
@@ -33,6 +36,11 @@ export function Swatches({ colors, avoid = false }: { colors: Swatch[]; avoid?: 
             <div className="grab" />
             <div style={{ height: "46vh", borderRadius: 14, background: open.hex }} />
             <h2 className="d display-m" style={{ marginTop: 14 }}>{cap(open.name)}</h2>
+            {open.from ? (
+              <p className="note">
+                {avoid ? `Een kleur van ${open.from}, een seizoen dat ver van het jouwe af ligt.` : `Geleend van je zusterseizoen ${open.from}.`}
+              </p>
+            ) : null}
             <p className="note">
               {avoid
                 ? "Deze kleur vermijd je liever bij je gezicht."

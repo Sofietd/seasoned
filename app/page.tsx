@@ -5,5 +5,5 @@ export default async function Home() {
   const user = await currentUser();
   if (!user) redirect("/inloggen");
   const profile = await getProfile(user.id);
-  redirect(profile?.season ? "/paspoort" : "/seizoen");
+  redirect(profile?.season ? "/paspoort" : "/vragenlijst");
 }

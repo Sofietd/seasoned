@@ -1,4 +1,4 @@
-import seasonsData from "@/data/seasons.json";
+import seasonsData from "../data/seasons.json";
 
 /** Een kleurstaal uit een palet. */
 export type Swatch = { hex: string; name: string; sort: number };
