@@ -1,0 +1,1514 @@
+[
+    {
+        "key":  "ls",
+        "family":  "spring",
+        "familyNl":  "Lente",
+        "name":  "Light Spring",
+        "nameNl":  "Lichte lente",
+        "description":  "Warm, licht en helder",
+        "metals":  "Licht geelgoud",
+        "metalHex":  "#D9B65D",
+        "hair":  "Licht goudblond, aardbeiblond, honingblond",
+        "core":  [
+                     {
+                         "hex":  "#F7C6A3",
+                         "name":  "perzik",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#FFD58A",
+                         "name":  "licht goud",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#F4A6A0",
+                         "name":  "koraalroze",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#9ED9C9",
+                         "name":  "mint",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#A7D676",
+                         "name":  "lentegroen",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#8EC9F0",
+                         "name":  "helder lichtblauw",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#F9E79F",
+                         "name":  "boter",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#F28C8C",
+                         "name":  "warm roze",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#FFB07C",
+                         "name":  "abrikoos",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#7FC8A9",
+                         "name":  "jade",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#B9A6E0",
+                         "name":  "lichte violet",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#F7A072",
+                         "name":  "zalm",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#F5EBDD",
+                            "name":  "ivoor",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#D9C2A3",
+                            "name":  "licht camel",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#B9A48C",
+                            "name":  "warme steen",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#A68A6D",
+                            "name":  "licht bruin",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#000000",
+                          "name":  "zwart",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#4B1C3F",
+                          "name":  "pruim",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#2F3E5C",
+                          "name":  "donker marine",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#7A7A7A",
+                          "name":  "koel grijs",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#F28C7C",
+                    "#F4A08F",
+                    "#E9756A"
+                ],
+        "blush":  [
+                      "#F7A8A0",
+                      "#FBB89B"
+                  ]
+    },
+    {
+        "key":  "ws",
+        "family":  "spring",
+        "familyNl":  "Lente",
+        "name":  "Warm Spring",
+        "nameNl":  "Warme lente",
+        "description":  "Warm, helder en zonnig",
+        "metals":  "Geelgoud",
+        "metalHex":  "#D4A43A",
+        "hair":  "Goudkoper, warm goudbruin, karamel",
+        "core":  [
+                     {
+                         "hex":  "#FF7F50",
+                         "name":  "koraal",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#FFB300",
+                         "name":  "goudgeel",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#FFA040",
+                         "name":  "mandarijn",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#6BBF59",
+                         "name":  "warm groen",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#2EB8A0",
+                         "name":  "warm turquoise",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#3DA5D9",
+                         "name":  "helder blauw",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#E94F37",
+                         "name":  "tomaatrood",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#F7D354",
+                         "name":  "narcis",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#F58B6B",
+                         "name":  "zalm",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#C2D94B",
+                         "name":  "limoen",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#1E8C7E",
+                         "name":  "groenblauw",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#D98E04",
+                         "name":  "oker",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#FFF4E0",
+                            "name":  "ivoor",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#C8A27A",
+                            "name":  "camel",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#8B6A4F",
+                            "name":  "goudbruin",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#3F5D7D",
+                            "name":  "warm marine",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#000000",
+                          "name":  "zwart",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#B0B6C3",
+                          "name":  "koel grijs",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#D6A2C8",
+                          "name":  "stoffig roze",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#4A2040",
+                          "name":  "bordeaux",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#E8573E",
+                    "#F27C5E",
+                    "#D9653B"
+                ],
+        "blush":  [
+                      "#F49A7B",
+                      "#FF9E80"
+                  ]
+    },
+    {
+        "key":  "bs",
+        "family":  "spring",
+        "familyNl":  "Lente",
+        "name":  "Bright Spring",
+        "nameNl":  "Heldere lente",
+        "description":  "Helder, warm-neutraal, veel contrast",
+        "metals":  "Glanzend goud",
+        "metalHex":  "#D8AD3F",
+        "hair":  "Donker chocoladebruin, goudbruin, warm donkerbruin",
+        "core":  [
+                     {
+                         "hex":  "#FF3E6C",
+                         "name":  "koraalroze",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#00B3A6",
+                         "name":  "turquoise",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#FFCF00",
+                         "name":  "helder geel",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#2D6CDF",
+                         "name":  "helder blauw",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#29B34A",
+                         "name":  "grasgroen",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#FF6F3C",
+                         "name":  "oranje",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#8A4FFF",
+                         "name":  "violet",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#E8173C",
+                         "name":  "helder rood",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#FF85B3",
+                         "name":  "felroze",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#00A2E0",
+                         "name":  "cyaan",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#00876A",
+                         "name":  "smaragd",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#F05A8C",
+                         "name":  "framboos",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#FFF7E8",
+                            "name":  "ivoor",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#1F2A44",
+                            "name":  "marine",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#6B5B4E",
+                            "name":  "warm taupe",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#A89F95",
+                            "name":  "warm grijs",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#8E8A7E",
+                          "name":  "kaki",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#C9B8A6",
+                          "name":  "stoffig beige",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#6B7B5E",
+                          "name":  "dof saliegroen",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#9C7C8C",
+                          "name":  "mauve",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#E8173C",
+                    "#F2557A",
+                    "#FF6F61"
+                ],
+        "blush":  [
+                      "#FF7F9E",
+                      "#FF8C69"
+                  ]
+    },
+    {
+        "key":  "lsu",
+        "family":  "summer",
+        "familyNl":  "Zomer",
+        "name":  "Light Summer",
+        "nameNl":  "Lichte zomer",
+        "description":  "Koel, licht en zacht",
+        "metals":  "Zilver, witgoud",
+        "metalHex":  "#C4C8CE",
+        "hair":  "Asblond, licht asbruin, zilverblond",
+        "core":  [
+                     {
+                         "hex":  "#B7D3EA",
+                         "name":  "poederblauw",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#F2B8C6",
+                         "name":  "lichtroze",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#C9B8E8",
+                         "name":  "lavendel",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#A8D5C2",
+                         "name":  "mint",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#8FB8DE",
+                         "name":  "zacht blauw",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#E8A0B4",
+                         "name":  "rozeroze",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#9ACDE0",
+                         "name":  "aqua",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#D7C4E8",
+                         "name":  "lila",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#F6D2D6",
+                         "name":  "schelproze",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#7FA7C9",
+                         "name":  "korenbloem",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#B9E0D4",
+                         "name":  "zeeschuim",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#A7B5D9",
+                         "name":  "zacht periwinkle",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#F7F5F2",
+                            "name":  "zacht wit",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#C8C3BE",
+                            "name":  "lichtgrijs",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#8A8F99",
+                            "name":  "blauwgrijs",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#6E7A8A",
+                            "name":  "zacht leisteen",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#000000",
+                          "name":  "zwart",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#FF7F00",
+                          "name":  "oranje",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#8B5A2B",
+                          "name":  "goudbruin",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#C8A000",
+                          "name":  "mosterd",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#E79AAE",
+                    "#D98BA0",
+                    "#F0A6B5"
+                ],
+        "blush":  [
+                      "#F4B6C2",
+                      "#EBA6B9"
+                  ]
+    },
+    {
+        "key":  "csu",
+        "family":  "summer",
+        "familyNl":  "Zomer",
+        "name":  "Cool Summer",
+        "nameNl":  "Koele zomer",
+        "description":  "Koel, middel en zacht",
+        "metals":  "Zilver",
+        "metalHex":  "#BFC3C9",
+        "hair":  "Asbruin, koel middenbruin, donker asblond",
+        "core":  [
+                     {
+                         "hex":  "#5B7DB1",
+                         "name":  "zacht blauw",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#D4718C",
+                         "name":  "framboos",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#8E7CC3",
+                         "name":  "diep lavendel",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#4E9AA8",
+                         "name":  "zacht petrol",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#C25B7C",
+                         "name":  "roos",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#7FA0C5",
+                         "name":  "stoffig korenbloem",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#4D8076",
+                         "name":  "spar",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#A8698A",
+                         "name":  "mauve",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#2F4F7F",
+                         "name":  "zacht marine",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#E28FA6",
+                         "name":  "roze",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#9DB6CF",
+                         "name":  "stoffig blauw",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#B5546C",
+                         "name":  "bes",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#F4F4F2",
+                            "name":  "zacht wit",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#A3A8AE",
+                            "name":  "koel grijs",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#5E6A78",
+                            "name":  "leisteen",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#3B4A63",
+                            "name":  "grijsmarine",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#FF8C00",
+                          "name":  "oranje",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#DAA520",
+                          "name":  "goudgeel",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#8B4513",
+                          "name":  "roestbruin",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#000000",
+                          "name":  "zwart",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#C25B7C",
+                    "#B5546C",
+                    "#D4718C"
+                ],
+        "blush":  [
+                      "#E28FA6",
+                      "#D58DA2"
+                  ]
+    },
+    {
+        "key":  "ssu",
+        "family":  "summer",
+        "familyNl":  "Zomer",
+        "name":  "Soft Summer",
+        "nameNl":  "Zachte zomer",
+        "description":  "Koel-neutraal, gedempt",
+        "metals":  "Mat zilver, roségoud",
+        "metalHex":  "#C9AEA4",
+        "hair":  "As-blondbruin, muizenbruin, asbruin",
+        "core":  [
+                     {
+                         "hex":  "#8EA4B8",
+                         "name":  "stoffig blauw",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#B88A9A",
+                         "name":  "oud roze",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#8F9F8A",
+                         "name":  "salie",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#A08FB3",
+                         "name":  "zacht violet",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#6E8C8F",
+                         "name":  "grijspetrol",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#C4A3A8",
+                         "name":  "mauveroze",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#7A8FA8",
+                         "name":  "leisteenblauw",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#9AA69A",
+                         "name":  "grijsgroen",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#B497A7",
+                         "name":  "heide",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#5F7488",
+                         "name":  "denim",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#C9B3B8",
+                         "name":  "rozetaupe",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#7E6E85",
+                         "name":  "zachte pruim",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#EDEAE5",
+                            "name":  "gebroken wit",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#B5ADA5",
+                            "name":  "rozegrijs",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#7C7A78",
+                            "name":  "grijs",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#4E5560",
+                            "name":  "zacht antraciet",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#000000",
+                          "name":  "zwart",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#FF4500",
+                          "name":  "oranjerood",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#FFD700",
+                          "name":  "felgeel",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#00A86B",
+                          "name":  "felgroen",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#B5707E",
+                    "#C48A8F",
+                    "#A86575"
+                ],
+        "blush":  [
+                      "#C99AA0",
+                      "#D0A3A8"
+                  ]
+    },
+    {
+        "key":  "sa",
+        "family":  "autumn",
+        "familyNl":  "Herfst",
+        "name":  "Soft Autumn",
+        "nameNl":  "Zachte herfst",
+        "description":  "Warm-neutraal, gedempt",
+        "metals":  "Mat goud, brons",
+        "metalHex":  "#B8925A",
+        "hair":  "Karamelbruin, mat goudbruin, warm donkerblond",
+        "core":  [
+                     {
+                         "hex":  "#C8A27A",
+                         "name":  "camel",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#A8B48C",
+                         "name":  "olijfsalie",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#D29C80",
+                         "name":  "zacht terracotta",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#8FA391",
+                         "name":  "grijsgroen",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#B8866B",
+                         "name":  "kaneel",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#D9B77E",
+                         "name":  "tarwe",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#9C8D6B",
+                         "name":  "kaki",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#7E9A9A",
+                         "name":  "warm grijspetrol",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#C58C85",
+                         "name":  "stoffig perzik",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#6F7F5C",
+                         "name":  "mos",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#B79B87",
+                         "name":  "paddenstoel",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#E3C6A1",
+                         "name":  "zand",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#F2EAD9",
+                            "name":  "havermout",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#A89884",
+                            "name":  "taupe",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#6D5F51",
+                            "name":  "cacao",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#4F5048",
+                            "name":  "olijfantraciet",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#000000",
+                          "name":  "zwart",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#FF1493",
+                          "name":  "felroze",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#0047AB",
+                          "name":  "kobaltblauw",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#FFFFFF",
+                          "name":  "helder wit",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#B9776A",
+                    "#C48A7A",
+                    "#A66457"
+                ],
+        "blush":  [
+                      "#D19A86",
+                      "#C99383"
+                  ]
+    },
+    {
+        "key":  "wa",
+        "family":  "autumn",
+        "familyNl":  "Herfst",
+        "name":  "Warm Autumn",
+        "nameNl":  "Warme herfst",
+        "description":  "Warm, rijk en aards",
+        "metals":  "Goud, koper",
+        "metalHex":  "#C58B3C",
+        "hair":  "Koper, rood, goudbruin",
+        "core":  [
+                     {
+                         "hex":  "#C2571E",
+                         "name":  "roest",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#D4A017",
+                         "name":  "mosterd",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#6B8E23",
+                         "name":  "olijf",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#8B4513",
+                         "name":  "zadelbruin",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#E07B39",
+                         "name":  "pompoen",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#1F6F6F",
+                         "name":  "diep petrol",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#A0522D",
+                         "name":  "siena",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#B8860B",
+                         "name":  "donker goud",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#556B2F",
+                         "name":  "donker olijf",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#CD853F",
+                         "name":  "karamel",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#8B2E1E",
+                         "name":  "baksteen",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#DAA520",
+                         "name":  "guldenroede",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#F3E5C8",
+                            "name":  "room",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#C19A6B",
+                            "name":  "camel",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#6F4E37",
+                            "name":  "koffie",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#3B3A2A",
+                            "name":  "donker olijfbruin",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#000000",
+                          "name":  "zwart",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#FF69B4",
+                          "name":  "roze",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#87CEEB",
+                          "name":  "ijsblauw",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#C0C0C0",
+                          "name":  "zilvergrijs",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#A0522D",
+                    "#C2571E",
+                    "#B5651D"
+                ],
+        "blush":  [
+                      "#D2875A",
+                      "#C77B58"
+                  ]
+    },
+    {
+        "key":  "da",
+        "family":  "autumn",
+        "familyNl":  "Herfst",
+        "name":  "Deep Autumn",
+        "nameNl":  "Diepe herfst",
+        "description":  "Diep, warm en rijk",
+        "metals":  "Oud goud, brons, koper",
+        "metalHex":  "#A8783A",
+        "hair":  "Donker chocolade, donker kastanje, warm zwartbruin",
+        "core":  [
+                     {
+                         "hex":  "#6B2E1E",
+                         "name":  "chocolade",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#8B3A1E",
+                         "name":  "diep roest",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#B5651D",
+                         "name":  "brons",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#556B2F",
+                         "name":  "olijf",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#1E4D4A",
+                         "name":  "diep petrol",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#7B1E1E",
+                         "name":  "ossenbloed",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#C68E17",
+                         "name":  "diep mosterd",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#3E5C3A",
+                         "name":  "woudgroen",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#5C3317",
+                         "name":  "pure chocolade",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#A0522D",
+                         "name":  "siena",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#2E5E4E",
+                         "name":  "den",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#8A3324",
+                         "name":  "omber",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#EFE3CF",
+                            "name":  "room",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#8B6B4A",
+                            "name":  "diep camel",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#4A3728",
+                            "name":  "espresso",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#2B2620",
+                            "name":  "bijna zwart bruin",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#FFB6C1",
+                          "name":  "lichtroze",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#ADD8E6",
+                          "name":  "lichtblauw",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#E6E6FA",
+                          "name":  "lavendel",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#C0C0C0",
+                          "name":  "zilvergrijs",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#7B2E2E",
+                    "#8B3A2E",
+                    "#A0452D"
+                ],
+        "blush":  [
+                      "#B4654A",
+                      "#A85A45"
+                  ]
+    },
+    {
+        "key":  "dw",
+        "family":  "winter",
+        "familyNl":  "Winter",
+        "name":  "Deep Winter",
+        "nameNl":  "Diepe winter",
+        "description":  "Diep, koel-neutraal, veel contrast",
+        "metals":  "Zilver, platina",
+        "metalHex":  "#C7CBD1",
+        "hair":  "Zwart, donker koelbruin, blauwzwart",
+        "core":  [
+                     {
+                         "hex":  "#7A0019",
+                         "name":  "bordeaux",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#0B3D91",
+                         "name":  "saffier",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#006B54",
+                         "name":  "diep smaragd",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#4B0082",
+                         "name":  "indigo",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#B0003A",
+                         "name":  "diep framboos",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#1C1C3C",
+                         "name":  "middernacht",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#2E2E8A",
+                         "name":  "koningsblauw",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#00585F",
+                         "name":  "diep petrol",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#C8102E",
+                         "name":  "echt rood",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#5B2C6F",
+                         "name":  "pruim",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#8E0E3C",
+                         "name":  "wijnrood",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#0F5E3A",
+                         "name":  "dennengroen",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#FFFFFF",
+                            "name":  "wit",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#000000",
+                            "name":  "zwart",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#36454F",
+                            "name":  "antraciet",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#1F2A44",
+                            "name":  "marine",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#F5DEB3",
+                          "name":  "tarwe",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#FFA07A",
+                          "name":  "licht zalm",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#C2B280",
+                          "name":  "zand",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#D2B48C",
+                          "name":  "tan",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#8E0E3C",
+                    "#B0003A",
+                    "#7A0019"
+                ],
+        "blush":  [
+                      "#B03060",
+                      "#A8325E"
+                  ]
+    },
+    {
+        "key":  "cw",
+        "family":  "winter",
+        "familyNl":  "Winter",
+        "name":  "Cool Winter",
+        "nameNl":  "Koele winter",
+        "description":  "Koel, helder en scherp",
+        "metals":  "Zilver",
+        "metalHex":  "#C7CBD1",
+        "hair":  "Zwart, donker asbruin, zilvergrijs",
+        "core":  [
+                     {
+                         "hex":  "#0033A0",
+                         "name":  "koningsblauw",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#C8102E",
+                         "name":  "echt rood",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#E4007C",
+                         "name":  "magenta",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#00843D",
+                         "name":  "smaragd",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#5A2A82",
+                         "name":  "koningspaars",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#00A3AD",
+                         "name":  "ijsturquoise",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#0072CE",
+                         "name":  "helder blauw",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#FF0090",
+                         "name":  "fuchsia",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#BFD7EA",
+                         "name":  "ijsblauw",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#F4C2D7",
+                         "name":  "ijsroze",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#1D428A",
+                         "name":  "royaal marine",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#B5134E",
+                         "name":  "bes",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#FFFFFF",
+                            "name":  "wit",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#000000",
+                            "name":  "zwart",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#6D6E71",
+                            "name":  "koel grijs",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#002855",
+                            "name":  "marine",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#FFA500",
+                          "name":  "oranje",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#C19A6B",
+                          "name":  "camel",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#808000",
+                          "name":  "olijf",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#D2691E",
+                          "name":  "warm chocolade",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#C8102E",
+                    "#E4007C",
+                    "#B5134E"
+                ],
+        "blush":  [
+                      "#E75480",
+                      "#D0417E"
+                  ]
+    },
+    {
+        "key":  "bw",
+        "family":  "winter",
+        "familyNl":  "Winter",
+        "name":  "Bright Winter",
+        "nameNl":  "Heldere winter",
+        "description":  "Helder, koel-neutraal, maximaal contrast",
+        "metals":  "Glanzend zilver",
+        "metalHex":  "#D0D4DA",
+        "hair":  "Zwart, koel donkerbruin, donker chocoladebruin",
+        "core":  [
+                     {
+                         "hex":  "#FF0080",
+                         "name":  "felroze",
+                         "sort":  0
+                     },
+                     {
+                         "hex":  "#0047FF",
+                         "name":  "elektrisch blauw",
+                         "sort":  1
+                     },
+                     {
+                         "hex":  "#00B140",
+                         "name":  "helder groen",
+                         "sort":  2
+                     },
+                     {
+                         "hex":  "#E30022",
+                         "name":  "helder rood",
+                         "sort":  3
+                     },
+                     {
+                         "hex":  "#7F00FF",
+                         "name":  "violet",
+                         "sort":  4
+                     },
+                     {
+                         "hex":  "#00C2D1",
+                         "name":  "helder turquoise",
+                         "sort":  5
+                     },
+                     {
+                         "hex":  "#FFE600",
+                         "name":  "citroen",
+                         "sort":  6
+                     },
+                     {
+                         "hex":  "#FF3E9D",
+                         "name":  "roze",
+                         "sort":  7
+                     },
+                     {
+                         "hex":  "#009FDF",
+                         "name":  "azuur",
+                         "sort":  8
+                     },
+                     {
+                         "hex":  "#6A0DAD",
+                         "name":  "paars",
+                         "sort":  9
+                     },
+                     {
+                         "hex":  "#00876A",
+                         "name":  "smaragd",
+                         "sort":  10
+                     },
+                     {
+                         "hex":  "#23265A",
+                         "name":  "diep marine",
+                         "sort":  11
+                     }
+                 ],
+        "neutral":  [
+                        {
+                            "hex":  "#FFFFFF",
+                            "name":  "wit",
+                            "sort":  0
+                        },
+                        {
+                            "hex":  "#000000",
+                            "name":  "zwart",
+                            "sort":  1
+                        },
+                        {
+                            "hex":  "#3A3F47",
+                            "name":  "antraciet",
+                            "sort":  2
+                        },
+                        {
+                            "hex":  "#23265A",
+                            "name":  "marine",
+                            "sort":  3
+                        }
+                    ],
+        "avoid":  [
+                      {
+                          "hex":  "#C9B8A6",
+                          "name":  "stoffig beige",
+                          "sort":  0
+                      },
+                      {
+                          "hex":  "#A3A380",
+                          "name":  "kaki",
+                          "sort":  1
+                      },
+                      {
+                          "hex":  "#B48C70",
+                          "name":  "zacht camel",
+                          "sort":  2
+                      },
+                      {
+                          "hex":  "#9C8D8F",
+                          "name":  "mauvegrijs",
+                          "sort":  3
+                      }
+                  ],
+        "lip":  [
+                    "#E30022",
+                    "#FF0080",
+                    "#D10057"
+                ],
+        "blush":  [
+                      "#FF5C8A",
+                      "#F0407A"
+                  ]
+    }
+]

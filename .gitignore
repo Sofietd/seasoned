@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Lokale testaccounts en profielen (fase 1). Nooit in git.
+.data/
+
+# Sleutels
+.env
+.env.local
+.env*.local

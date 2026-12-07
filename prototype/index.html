@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seasoned</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday app, calm and exact, like a good colour analyst
+   IDEA the draping session: neutral cape, fabric swatches held up one by one
+   PICTURE the user's palette and garments drawn flat in real product colours on the cape ground
+   COLOUR paper white, cape #efeae4, ink, rouge as the one lipstick accent; plum for Plus
+   TYPE Bodoni Moda 500 for titles + Figtree for everything else
+   LAYOUT one phone column with a bottom tab bar, centred on wide screens */
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#141214);--cape:light-dark(#efeae4,#221f22);--ink:light-dark(#1d1a1e,#f4f0ec);--muted:light-dark(#6a636c,#a9a1a9);--line:light-dark(#ddd6ce,#3a3539);--rouge:light-dark(#b8322a,#e5685e);--plum:light-dark(#4b2340,#c9a3bc);--match:light-dark(#2e7a4d,#6cc28f);--maybe:light-dark(#9a6110,#e0a64a);--onink:light-dark(#ffffff,#141214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
+.d{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em;line-height:1.05}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--paper)}
+@media(min-width:520px){.app{border-inline:1px solid var(--line)}}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-family:"Bodoni Moda",Didot,serif;font-size:24px;letter-spacing:-.01em;line-height:1}
+.who{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+main{flex:1;padding:20px 16px 108px}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+.tabs button{border:0;background:none;min-height:60px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-current=true]{color:var(--rouge)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:var(--onink);font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--rouge);outline-offset:2px}
+.h1{font-size:34px}
+.lead{color:var(--muted);margin:6px 0 18px}
+.sec{margin-top:28px}
+.sec>h2{font-family:Figtree,sans-serif;font-size:18px;font-weight:700;margin-bottom:12px}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chip{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:0 15px;cursor:pointer;font-weight:500;font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.t-ok{color:var(--match)}.t-mid{color:var(--maybe)}.t-no{color:var(--rouge)}
+.g-ink{stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+</style>
+<div class="app">
+<header class="top"><div class="brand"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 10V0A10 10 0 0 0 0 10Z" fill="#e8955a"/><path d="M10 10V0a10 10 0 0 1 10 10Z" fill="#8aa6d1"/><path d="M10 10h10a10 10 0 0 1-10 10Z" fill="#9c5a2e"/><path d="M10 10v10A10 10 0 0 1 0 10Z" fill="#273a73"/></svg>seasoned</div><span class="who" id="who"></span></header>
+<main id="view" aria-live="polite"><p>Seasoned wordt geladen.</p></main>
+</div>
+<nav class="tabs" id="tabs" aria-label="Hoofdmenu"></nav>
+<div id="sheet"></div>
+
+<style>
+.quiz .bar{height:3px;background:var(--line);border-radius:2px;margin-bottom:22px;overflow:hidden}
+.quiz .bar i{display:block;height:100%;background:var(--rouge);transition:width .3s}
+.quiz .step{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 16px;cursor:pointer}
+.opt strong{display:block;font-weight:600}
+.opt span.s{color:var(--muted);font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sea{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.fan{display:flex;height:30px;width:88px;border-radius:6px;overflow:hidden}
+.fan i{flex:1}
+.grp{margin-top:20px}
+.grp h3{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:8px;font-family:Figtree,sans-serif}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.look{border:1px solid var(--line);background:var(--cape);border-radius:14px;padding:0;cursor:pointer;overflow:hidden;text-align:left}
+.look .pic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 8px 4px;gap:2px}
+.look .pic svg{width:100%;height:auto}
+.look b{display:block;padding:6px 12px 12px;font-weight:600;background:var(--paper)}
+.look[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.qfoot{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));background:var(--paper);margin-top:24px}
+.qfoot .btn{flex:1}
+.busy{min-height:60vh;display:grid;place-items:center;text-align:center}
+.busy .fan{width:200px;height:44px;margin:0 auto 18px;border-radius:8px}
+.busy .fan i{transform-origin:bottom;animation:rise 1.2s ease-in-out infinite alternate}
+@keyframes rise{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+</style>
+
+<style>
+.outfit{border-radius:18px;background:var(--cape);margin-bottom:14px;overflow:hidden}
+.flat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:18px 12px 8px}
+.flat svg{width:100%;height:auto}
+.outfit .body{background:var(--paper);margin:0 6px 6px;border-radius:13px;padding:14px}
+.outfit h3{font-family:Figtree,sans-serif;font-weight:700;font-size:17px}
+.rule{font-size:14px;color:var(--muted)}
+.pieces{list-style:none;margin:10px 0 0;padding:0}
+.pieces li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.sw16{width:16px;height:16px;border-radius:4px}
+.pname{font-weight:500}
+.pmeta{font-size:13px;color:var(--muted)}
+.mini{border:1px solid var(--line);background:var(--paper);border-radius:10px;min-height:36px;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.mini[aria-pressed=true]{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.mini.go{background:var(--rouge);border-color:var(--rouge);color:#fff}
+</style>
+
+<style>
+.searchrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:12px}
+.search{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--paper);font-size:16px}
+.sel{min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--paper);font-size:15px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--cape);margin:12px 0}
+.switch button{width:50px;height:30px;border-radius:15px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none}
+.switch button::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--paper);transition:left .2s}
+.switch button[aria-checked=true]{background:var(--ink)}
+.switch button[aria-checked=true]::after{left:23px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.prod{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink)}
+.prod .img{aspect-ratio:1;background:var(--cape);border-radius:12px;display:grid;place-items:center;position:relative}
+.prod .img svg{width:72%;height:auto}
+.prod .heart{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.prod .heart svg{width:16px;fill:none;stroke:var(--ink);stroke-width:1.6}
+.prod .heart.on svg{fill:var(--rouge);stroke:var(--rouge)}
+.prod .n{font-weight:500;margin-top:8px;line-height:1.3}
+.prod .c{font-size:13px;color:var(--muted)}
+.prod .p{font-weight:700;margin-top:2px;white-space:nowrap}
+.prod .p small{font-weight:400;color:var(--muted);font-size:13px}
+.disc{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+.empty{padding:28px 18px;border-radius:14px;background:var(--cape);text-align:center}
+</style>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:9}
+.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);max-height:88vh;overflow:auto;background:var(--paper);border-radius:20px 20px 0 0;z-index:10;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.sheet .big{background:var(--cape);border-radius:14px;display:grid;place-items:center;padding:24px}
+.sheet .big svg{width:52%;height:auto}
+.shops{list-style:none;padding:0;margin:12px 0 0}
+.shops li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.shops .pr{font-weight:700;white-space:nowrap}
+.best{font-size:12px;font-weight:700;color:var(--match)}
+.why{display:grid;grid-template-columns:44px 20px 44px minmax(0,1fr);gap:8px;align-items:center;padding:12px;border-radius:12px;background:var(--cape);margin-top:12px}
+.why i{height:44px;border-radius:8px;display:block}
+.why span.ar{text-align:center;color:var(--muted)}
+</style>
+
+<style>
+.hero{border-radius:18px;overflow:hidden;background:var(--cape)}
+.drape{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:132px}
+.hero .tx{padding:16px 16px 18px}
+.hero .tx p{margin:4px 0 0;color:var(--muted)}
+.label{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--paper)}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:420px){.sw{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.s{border:0;padding:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.s b{display:block;height:74px;border-radius:10px}
+.s small{display:block;padding-top:6px;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.avoid .s b{opacity:.9;background-image:linear-gradient(135deg,transparent 47%,var(--paper) 47%,var(--paper) 53%,transparent 53%)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.box{background:var(--cape);border-radius:12px;padding:12px 14px}
+.box b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.dots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dots div{height:46px;border-radius:23px}
+.check canvas{width:100%;border-radius:14px;background:var(--cape);display:block;cursor:crosshair}
+.drop{display:grid;place-items:center;text-align:center;min-height:230px;border:1.5px dashed var(--line);border-radius:16px;padding:20px;cursor:pointer;background:var(--cape)}
+.res{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;margin-top:14px;padding:14px;border-radius:14px;background:var(--cape)}
+.res .c{height:64px;border-radius:10px}
+.verdict{font-family:"Bodoni Moda",Didot,serif;font-size:26px;line-height:1.1}
+.field{margin-top:20px}
+.field>b{display:block;font-weight:700;margin-bottom:8px}
+.list{border-top:1px solid var(--line)}
+.list button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;padding:0 2px}
+.list span{color:var(--muted);font-size:14px;text-align:right;max-width:55%}
+</style>
+
+<script>
+{
+/* ---------- data ---------- */
+const P=s=>s.split('|').map(x=>{const i=x.indexOf(' ');return{h:x.slice(0,i),n:x.slice(i+1)}});
+const SEASONS=[
+{k:'ls',g:'Lente',n:'Lichte lente',e:'Light Spring',d:'Warm, licht en helder',m:'Licht geelgoud',metal:'#d9b65d',core:'#F7C6A3 perzik|#FFD58A licht goud|#F4A6A0 koraalroze|#9ED9C9 mint|#A7D676 lentegroen|#8EC9F0 helder lichtblauw|#F9E79F boter|#F28C8C warm roze|#FFB07C abrikoos|#7FC8A9 jade|#B9A6E0 lichte violet|#F7A072 zalm',neu:'#F5EBDD ivoor|#D9C2A3 licht camel|#B9A48C warme steen|#A68A6D licht bruin',avo:'#000000 zwart|#4B1C3F pruim|#2F3E5C donker marine|#7A7A7A koel grijs',lip:'#F28C7C|#F4A08F|#E9756A',blu:'#F7A8A0|#FBB89B',hair:'Licht goudblond, aardbeiblond, honingblond'},
+{k:'ws',g:'Lente',n:'Warme lente',e:'Warm Spring',d:'Warm, helder en zonnig',m:'Geelgoud',metal:'#d4a43a',core:'#FF7F50 koraal|#FFB300 goudgeel|#FFA040 mandarijn|#6BBF59 warm groen|#2EB8A0 warm turquoise|#3DA5D9 helder blauw|#E94F37 tomaatrood|#F7D354 narcis|#F58B6B zalm|#C2D94B limoen|#1E8C7E groenblauw|#D98E04 oker',neu:'#FFF4E0 ivoor|#C8A27A camel|#8B6A4F goudbruin|#3F5D7D warm marine',avo:'#000000 zwart|#B0B6C3 koel grijs|#D6A2C8 stoffig roze|#4A2040 bordeaux',lip:'#E8573E|#F27C5E|#D9653B',blu:'#F49A7B|#FF9E80',hair:'Goudkoper, warm goudbruin, karamel'},
+{k:'bs',g:'Lente',n:'Heldere lente',e:'Bright Spring',d:'Helder, warm-neutraal, veel contrast',m:'Glanzend goud',metal:'#d8ad3f',core:'#FF3E6C koraalroze|#00B3A6 turquoise|#FFCF00 helder geel|#2D6CDF helder blauw|#29B34A grasgroen|#FF6F3C oranje|#8A4FFF violet|#E8173C helder rood|#FF85B3 felroze|#00A2E0 cyaan|#00876A smaragd|#F05A8C framboos',neu:'#FFF7E8 ivoor|#1F2A44 marine|#6B5B4E warm taupe|#A89F95 warm grijs',avo:'#8E8A7E kaki|#C9B8A6 stoffig beige|#6B7B5E dof saliegroen|#9C7C8C mauve',lip:'#E8173C|#F2557A|#FF6F61',blu:'#FF7F9E|#FF8C69',hair:'Donker chocoladebruin, goudbruin, warm donkerbruin'},
+{k:'lsu',g:'Zomer',n:'Lichte zomer',e:'Light Summer',d:'Koel, licht en zacht',m:'Zilver, witgoud',metal:'#c4c8ce',core:'#B7D3EA poederblauw|#F2B8C6 lichtroze|#C9B8E8 lavendel|#A8D5C2 mint|#8FB8DE zacht blauw|#E8A0B4 rozeroze|#9ACDE0 aqua|#D7C4E8 lila|#F6D2D6 schelproze|#7FA7C9 korenbloem|#B9E0D4 zeeschuim|#A7B5D9 zacht periwinkle',neu:'#F7F5F2 zacht wit|#C8C3BE lichtgrijs|#8A8F99 blauwgrijs|#6E7A8A zacht leisteen',avo:'#000000 zwart|#FF7F00 oranje|#8B5A2B goudbruin|#C8A000 mosterd',lip:'#E79AAE|#D98BA0|#F0A6B5',blu:'#F4B6C2|#EBA6B9',hair:'Asblond, licht asbruin, zilverblond'},
+{k:'csu',g:'Zomer',n:'Koele zomer',e:'Cool Summer',d:'Koel, middel en zacht',m:'Zilver',metal:'#bfc3c9',core:'#5B7DB1 zacht blauw|#D4718C framboos|#8E7CC3 diep lavendel|#4E9AA8 zacht petrol|#C25B7C roos|#7FA0C5 stoffig korenbloem|#4D8076 spar|#A8698A mauve|#2F4F7F zacht marine|#E28FA6 roze|#9DB6CF stoffig blauw|#B5546C bes',neu:'#F4F4F2 zacht wit|#A3A8AE koel grijs|#5E6A78 leisteen|#3B4A63 grijsmarine',avo:'#FF8C00 oranje|#DAA520 goudgeel|#8B4513 roestbruin|#000000 zwart',lip:'#C25B7C|#B5546C|#D4718C',blu:'#E28FA6|#D58DA2',hair:'Asbruin, koel middenbruin, donker asblond'},
+{k:'ssu',g:'Zomer',n:'Zachte zomer',e:'Soft Summer',d:'Koel-neutraal, gedempt',m:'Mat zilver, roségoud',metal:'#c9aea4',core:'#8EA4B8 stoffig blauw|#B88A9A oud roze|#8F9F8A salie|#A08FB3 zacht violet|#6E8C8F grijspetrol|#C4A3A8 mauveroze|#7A8FA8 leisteenblauw|#9AA69A grijsgroen|#B497A7 heide|#5F7488 denim|#C9B3B8 rozetaupe|#7E6E85 zachte pruim',neu:'#EDEAE5 gebroken wit|#B5ADA5 rozegrijs|#7C7A78 grijs|#4E5560 zacht antraciet',avo:'#000000 zwart|#FF4500 oranjerood|#FFD700 felgeel|#00A86B felgroen',lip:'#B5707E|#C48A8F|#A86575',blu:'#C99AA0|#D0A3A8',hair:'As-blondbruin, muizenbruin, asbruin'},
+{k:'sa',g:'Herfst',n:'Zachte herfst',e:'Soft Autumn',d:'Warm-neutraal, gedempt',m:'Mat goud, brons',metal:'#b8925a',core:'#C8A27A camel|#A8B48C olijfsalie|#D29C80 zacht terracotta|#8FA391 grijsgroen|#B8866B kaneel|#D9B77E tarwe|#9C8D6B kaki|#7E9A9A warm grijspetrol|#C58C85 stoffig perzik|#6F7F5C mos|#B79B87 paddenstoel|#E3C6A1 zand',neu:'#F2EAD9 havermout|#A89884 taupe|#6D5F51 cacao|#4F5048 olijfantraciet',avo:'#000000 zwart|#FF1493 felroze|#0047AB kobaltblauw|#FFFFFF helder wit',lip:'#B9776A|#C48A7A|#A66457',blu:'#D19A86|#C99383',hair:'Karamelbruin, mat goudbruin, warm donkerblond'},
+{k:'wa',g:'Herfst',n:'Warme herfst',e:'Warm Autumn',d:'Warm, rijk en aards',m:'Goud, koper',metal:'#c58b3c',core:'#C2571E roest|#D4A017 mosterd|#6B8E23 olijf|#8B4513 zadelbruin|#E07B39 pompoen|#1F6F6F diep petrol|#A0522D siena|#B8860B donker goud|#556B2F donker olijf|#CD853F karamel|#8B2E1E baksteen|#DAA520 guldenroede',neu:'#F3E5C8 room|#C19A6B camel|#6F4E37 koffie|#3B3A2A donker olijfbruin',avo:'#000000 zwart|#FF69B4 roze|#87CEEB ijsblauw|#C0C0C0 zilvergrijs',lip:'#A0522D|#C2571E|#B5651D',blu:'#D2875A|#C77B58',hair:'Koper, rood, goudbruin'},
+{k:'da',g:'Herfst',n:'Diepe herfst',e:'Deep Autumn',d:'Diep, warm en rijk',m:'Oud goud, brons, koper',metal:'#a8783a',core:'#6B2E1E chocolade|#8B3A1E diep roest|#B5651D brons|#556B2F olijf|#1E4D4A diep petrol|#7B1E1E ossenbloed|#C68E17 diep mosterd|#3E5C3A woudgroen|#5C3317 pure chocolade|#A0522D siena|#2E5E4E den|#8A3324 omber',neu:'#EFE3CF room|#8B6B4A diep camel|#4A3728 espresso|#2B2620 bijna zwart bruin',avo:'#FFB6C1 lichtroze|#ADD8E6 lichtblauw|#E6E6FA lavendel|#C0C0C0 zilvergrijs',lip:'#7B2E2E|#8B3A2E|#A0452D',blu:'#B4654A|#A85A45',hair:'Donker chocolade, donker kastanje, warm zwartbruin'},
+{k:'dw',g:'Winter',n:'Diepe winter',e:'Deep Winter',d:'Diep, koel-neutraal, veel contrast',m:'Zilver, platina',metal:'#c7cbd1',core:'#7A0019 bordeaux|#0B3D91 saffier|#006B54 diep smaragd|#4B0082 indigo|#B0003A diep framboos|#1C1C3C middernacht|#2E2E8A koningsblauw|#00585F diep petrol|#C8102E echt rood|#5B2C6F pruim|#8E0E3C wijnrood|#0F5E3A dennengroen',neu:'#FFFFFF wit|#000000 zwart|#36454F antraciet|#1F2A44 marine',avo:'#F5DEB3 tarwe|#FFA07A licht zalm|#C2B280 zand|#D2B48C tan',lip:'#8E0E3C|#B0003A|#7A0019',blu:'#B03060|#A8325E',hair:'Zwart, donker koelbruin, blauwzwart'},
+{k:'cw',g:'Winter',n:'Koele winter',e:'Cool Winter',d:'Koel, helder en scherp',m:'Zilver',metal:'#c7cbd1',core:'#0033A0 koningsblauw|#C8102E echt rood|#E4007C magenta|#00843D smaragd|#5A2A82 koningspaars|#00A3AD ijsturquoise|#0072CE helder blauw|#FF0090 fuchsia|#BFD7EA ijsblauw|#F4C2D7 ijsroze|#1D428A royaal marine|#B5134E bes',neu:'#FFFFFF wit|#000000 zwart|#6D6E71 koel grijs|#002855 marine',avo:'#FFA500 oranje|#C19A6B camel|#808000 olijf|#D2691E warm chocolade',lip:'#C8102E|#E4007C|#B5134E',blu:'#E75480|#D0417E',hair:'Zwart, donker asbruin, zilvergrijs'},
+{k:'bw',g:'Winter',n:'Heldere winter',e:'Bright Winter',d:'Helder, koel-neutraal, maximaal contrast',m:'Glanzend zilver',metal:'#d0d4da',core:'#FF0080 felroze|#0047FF elektrisch blauw|#00B140 helder groen|#E30022 helder rood|#7F00FF violet|#00C2D1 helder turquoise|#FFE600 citroen|#FF3E9D roze|#009FDF azuur|#6A0DAD paars|#00876A smaragd|#23265A diep marine',neu:'#FFFFFF wit|#000000 zwart|#3A3F47 antraciet|#23265A marine',avo:'#C9B8A6 stoffig beige|#A3A380 kaki|#B48C70 zacht camel|#9C8D8F mauvegrijs',lip:'#E30022|#FF0080|#D10057',blu:'#FF5C8A|#F0407A',hair:'Zwart, koel donkerbruin, donker chocoladebruin'}];
+SEASONS.forEach(s=>{s.core=P(s.core);s.neu=P(s.neu);s.avo=P(s.avo);s.lip=s.lip.split('|');s.blu=s.blu.split('|')});
+const byK=k=>SEASONS.find(s=>s.k===k)||SEASONS[6];
+
+/* colour names as webshops use them, mapped to a reference colour */
+const CNAMES='Cherry Blossom #F4C2CB|Blush #E8B4AE|Dusty Rose #C9969A|Powder Pink #F2CDD3|Fuchsia #E0218A|Hot Pink #FF3E96|Raspberry #B3274E|Burgundy #7A1F33|Wine #6E1E35|Cherry Red #C21E2E|Tomato #E2492F|Coral #F27A5E|Terracotta #C46A4A|Rust #A84A24|Brick #8E3B2B|Burnt Orange #CC5A1F|Apricot #F7B184|Peach #F6C3A4|Mustard #CFA22E|Ochre #C48A1C|Butter #F6E3A1|Lemon #F5E04B|Sand #DCC7A6|Camel #B98B5E|Tan #C49A6C|Cognac #9A5A2C|Chocolate #5B3523|Espresso #3E2A20|Taupe #8F8073|Mushroom #A8998A|Stone #BDB3A5|Oatmeal #E4DACA|Ecru #EFE6D2|Cream #F4ECDC|Ivory #F8F2E4|Off White #F3F1EC|Optical White #FFFFFF|Light Grey #C9CACC|Grey Melange #9C9D9F|Charcoal #3C3F44|Black #111111|Navy #1F2B4D|Midnight Blue #1C2340|Cobalt #1F4FB3|Royal Blue #2A4BB8|Cornflower #7C98D2|Sky Blue #9CC7E8|Powder Blue #B9D2E8|Ice Blue #CFE3F0|Denim Blue #4F6E91|Petrol #1F5E66|Teal #1C7C7D|Turquoise #2CB4AE|Aqua #8FD3D0|Mint #A9DCC6|Sage #A3AF8E|Olive #6E6B34|Khaki #8E8556|Moss #657148|Forest Green #2F5A3B|Emerald #0F7A52|Bottle Green #1D4B37|Kelly Green #2AA34A|Lime #B9D24A|Lavender #BFAFDD|Lilac #C9A9D6|Mauve #A87F94|Plum #5E2A4D|Aubergine #45233D|Purple #5E2C8A|Violet #7A4FC8|Periwinkle #9FA6DB|Lichtroze #F3C9D0|Oudroze #C99A9B|Beige #D8C6A8|Kaki #8B8460|Bordeaux #6F1D32|Okergeel #C68B21|Zeegroen #7FB7A4|Steenrood #9C3A2B|Lichtblauw #A9C9E6|Donkerblauw #1E2A4A|Groen #3C8A4E|Rood #C4202E|Wit #FFFFFF|Zwart #111111|Bruin #6A4630|Grijs #8E8F91';
+const COLORS=CNAMES.split('|').map(x=>{const i=x.lastIndexOf(' ');return{n:x.slice(0,i),h:x.slice(i+1)}});
+
+/* garment drawings, 100x100, filled with the product colour */
+const G={
+top:'<path d="M30 16 42 11 50 21 58 11 70 16 84 24 92 74 81 76 72 38V88H28V38L19 76 8 74 16 24Z"/><path class="ln" d="M42 11 45 27 50 21 55 27 58 11M50 24V88"/><circle cx="50" cy="40" r="1.3"/><circle cx="50" cy="56" r="1.3"/><circle cx="50" cy="72" r="1.3"/>',
+knit:'<path d="M32 15Q50 25 68 15L82 22 93 72 82 75 72 36V87H28V36L18 75 7 72 18 22Z"/><path class="ln" d="M28 80H72M36 15Q50 30 64 15"/>',
+tee:'<path d="M32 16Q50 26 68 16L86 26 80 40 70 36V86H30V36L20 40 14 26Z"/>',
+pants:'<path d="M30 10H70L75 90H56L50 36 44 90H25Z"/><path class="ln" d="M30 18H70M50 18V30"/>',
+jeans:'<path d="M31 10H69L73 90H55L50 38 45 90H27Z"/><path class="ln" d="M31 18H69M38 18Q38 28 31 30M62 18Q62 28 69 30"/>',
+skirt:'<path d="M34 14H66L84 86H16Z"/><path class="ln" d="M34 22H66M44 22 38 86M56 22 62 86"/>',
+dress:'<path d="M38 8H44Q50 18 56 8H62L64 36 80 90H20L36 36Z"/><path class="ln" d="M36 36H64"/>',
+coat:'<path d="M30 10 50 30 70 10 84 18 92 80 80 82 74 40V92H26V40L20 82 8 80 16 18Z"/><path class="ln" d="M50 30V92M30 10 42 46M70 10 58 46"/>',
+blazer:'<path d="M31 12 50 34 69 12 83 20 90 76 79 78 74 42V86H26V42L21 78 10 76 17 20Z"/><path class="ln" d="M50 34V86M31 12 41 44 50 34M69 12 59 44 50 34"/><circle class="ln" cx="50" cy="60" r="1.5"/>',
+shoe:'<path d="M10 60V72H90Q92 62 81 58L58 52 42 38 27 40 22 56Z"/><path class="ln" d="M10 66H90"/>',
+boot:'<path d="M30 10H52V58L82 64Q92 68 90 80H26Z"/><path class="ln" d="M26 74H90"/>',
+bag:'<path d="M20 40H80L85 86H15Z"/><path class="ln" d="M36 40Q36 16 50 16Q64 16 64 40" fill="none"/>',
+jewel:'<path class="ln" d="M24 14Q50 70 76 14" fill="none" stroke-width="2.5"/><circle cx="50" cy="56" r="9"/>'
+};
+const svgG=(t,col,ln)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${col}" class="g-ink">${G[t].replace(/class="ln"/g,'class="ln" fill="none"')}</g></svg>`;
+
+/* categories for the shop */
+const CATS=[
+{k:'blouses',n:'Blouses',t:'top',gen:'d',m:['Zijdeachtige blouse','Linnen blouse','Blouse met strikkraag'],p:45},
+{k:'shirts',n:'Overhemden',t:'top',gen:'h',m:['Oxford overhemd','Linnen overhemd','Flanel overhemd'],p:50},
+{k:'knit',n:'Truien',t:'knit',gen:'u',m:['Merino coltrui','Kabeltrui','Fijngebreide trui'],p:55},
+{k:'tees',n:'T-shirts',t:'tee',gen:'u',m:['Basic T-shirt','Boxy T-shirt','Longsleeve'],p:20},
+{k:'pants',n:'Broeken',t:'pants',gen:'u',m:['Wijde pantalon','Chino','Wollen broek'],p:60},
+{k:'jeans',n:'Jeans',t:'jeans',gen:'u',m:['Straight jeans','Wide leg jeans','Slim jeans'],p:70},
+{k:'skirts',n:'Rokken',t:'skirt',gen:'d',m:['Midirok','Plissérok','Satijnen rok'],p:50},
+{k:'dresses',n:'Jurken',t:'dress',gen:'d',m:['Wikkeljurk','Gebreide jurk','Slip dress'],p:80},
+{k:'coats',n:'Jassen',t:'coat',gen:'u',m:['Trenchcoat','Wollen jas','Gewatteerde jas'],p:150},
+{k:'blazers',n:'Blazers',t:'blazer',gen:'u',m:['Getailleerde blazer','Oversized blazer','Linnen blazer'],p:110},
+{k:'shoes',n:'Schoenen',t:'shoe',gen:'u',m:['Leren loafers','Suède sneakers','Ballerina'],p:90},
+{k:'boots',n:'Laarzen',t:'boot',gen:'u',m:['Enkellaarzen','Chelsea boots','Hoge laarzen'],p:130},
+{k:'bags',n:'Tassen',t:'bag',gen:'u',m:['Schoudertas','Shopper','Crossbody tas'],p:70},
+{k:'jewels',n:'Sieraden',t:'jewel',gen:'u',m:['Schakelketting','Hanger met steen','Oorbellen'],p:40}];
+const SHOPS=['Shop A','Shop B','Shop C','Shop D'];
+let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+const CATALOG=[];
+CATS.forEach(c=>{c.m.forEach((m,mi)=>{const used=new Set();for(let i=0;i<10;i++){let col;do{col=COLORS[Math.floor(R()*COLORS.length)]}while(used.has(col.n));used.add(col.n);
+const base=Math.round(c.p*(.55+R()*1.1));const n=2+Math.floor(R()*3);const offers=SHOPS.slice().sort(()=>R()-.5).slice(0,n).map(s=>({s,p:Math.round(base*(.85+R()*.35))+.95})).sort((a,b)=>a.p-b.p);
+CATALOG.push({id:c.k+mi+'-'+i,cat:c.k,t:c.t,gen:c.gen,name:m,col,offers})}})});
+
+/* ---------- colour maths ---------- */
+function lab(r,g,b){const f=c=>{c/=255;return c>.04045?((c+.055)/1.055)**2.4:c/12.92};const R1=f(r),G1=f(g),B1=f(b);let x=(R1*.4124+G1*.3576+B1*.1805)/.95047,y=R1*.2126+G1*.7152+B1*.0722,z=(R1*.0193+G1*.1192+B1*.9505)/1.08883;const t=v=>v>.008856?Math.cbrt(v):7.787*v+16/116;x=t(x);y=t(y);z=t(z);return[116*y-16,500*(x-y),200*(y-z)]}
+const LC={};const hexLab=h=>LC[h]||(LC[h]=lab(parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)));
+const dE=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+function judgeHex(h,s){const L=hexLab(h);const good=s.core.concat(s.neu).map(c=>({c,d:dE(L,hexLab(c.h))})).sort((a,b)=>a.d-b.d)[0];const bad=s.avo.map(c=>({c,d:dE(L,hexLab(c.h))})).sort((a,b)=>a.d-b.d)[0];
+let v=2;if(good.d<15&&good.d<bad.d)v=0;else if(good.d<24&&good.d<bad.d)v=1;return{v,good,bad}}
+const VERD=['Past','Twijfel','Past niet'],VCL=['t-ok','t-mid','t-no'];
+
+/* ---------- state ---------- */
+const DEF={season:'sa',gender:'dames',styles:['Casual','Minimalistisch'],occ:['Werk','Weekend'],fit:'Recht',budget:'Midden',size:'M',never:[],basics:['Jeans'],have:[],favs:[],rules:{tst:true,cb:true,na:true},sample:true,seed:1};
+let st;try{st=JSON.parse(localStorage.getItem('seasoned2'))}catch(e){st=null}
+if(!st)st=JSON.parse(JSON.stringify(DEF));
+const save=()=>{try{localStorage.setItem('seasoned2',JSON.stringify(st))}catch(e){}};
+let tab='outfits',quiz=null,shop={cat:'blouses',only:true,sort:'match',q:'',n:12},img=null,wb=null,mode='wit',occNow=null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const eur=v=>'€'+v.toFixed(2).replace('.',',');
+const $=id=>document.getElementById(id);const V=$('view');
+const ICON={outfits:'<path d="M12 5a2 2 0 1 1 2 2c-1 0-2 .6-2 1.6V9L3 15.5c-.8.6-.4 1.5.5 1.5h17c.9 0 1.3-.9.5-1.5L12 9"/>',shop:'<path d="M5 8h14l-1 12H6Z"/><path d="M9 8a3 3 0 0 1 6 0"/>',paspoort:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',check:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/>',profiel:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/>'};
+
+/* ---------- quiz ---------- */
+const STYLES={Klassiek:['blazer','top','pants','shoe'],Casual:['coat','knit','jeans','shoe'],Minimalistisch:['coat','tee','pants','shoe'],Romantisch:['knit','top','skirt','shoe'],Stoer:['coat','tee','jeans','boot'],Elegant:['blazer','top','skirt','boot']};
+const STEPS=['route','season','gender','style','occ','fit','budget','never','basics'];
+function lookTile(name,sel){const s=byK(quiz.season||st.season);const ix=Object.keys(STYLES).indexOf(name);const cols=[s.neu[(ix+1)%4].h,s.core[(ix*2)%12].h,s.neu[(ix+2)%4].h];const ts=STYLES[name].slice(0,3);
+return`<button class="look" data-style="${name}" aria-pressed="${sel}"><div class="pic">${ts.map((t,i)=>svgG(t,cols[i])).join('')}</div><b>${name}</b></button>`}
+function qStep(){const k=STEPS[quiz.i],n=STEPS.length;const head=(t,l)=>`<div class="bar"><i style="width:${(quiz.i+1)/n*100}%"></i></div><div class="step">Vraag ${quiz.i+1} van ${n}</div><h1 class="d h1">${t}</h1><p class="lead">${l}</p>`;
+const ch=(key,arr,multi)=>`<div class="chips wrap">${arr.map(x=>`<button class="chip" data-q="${key}" data-v="${x}" data-m="${multi?1:0}" aria-pressed="${multi?quiz[key].includes(x):quiz[key]===x}">${x}</button>`).join('')}</div>`;
+let b='';let ok=true;
+if(k==='route'){b=head('Welkom bij Seasoned','Je kleuranalyse, elke dag bij je. Hoe wil je beginnen?')+`<div class="opts">
+<button class="opt" data-route="self" aria-pressed="${quiz.route==='self'}"><strong>Ik ken mijn seizoen</strong><span class="s">Ik heb al een kleuranalyse gedaan</span></button>
+<button class="opt" data-route="code" aria-pressed="${quiz.route==='code'}"><strong>Ik heb een code van mijn analist</strong><span class="s">Je palet staat dan voor je klaar</span></button>
+<button class="opt" data-route="none" aria-pressed="${quiz.route==='none'}"><strong>Ik ken mijn seizoen nog niet</strong><span class="s">Vind een kleuranalist bij jou in de buurt</span></button></div>
+${quiz.route&&quiz.route!=='self'?`<p class="note">${quiz.route==='code'?'Koppelen met een analist komt in een volgende versie. Kies voor nu het seizoen uit je analyse.':'De analistenzoeker komt in een volgende versie. Je kunt alvast rondkijken met een seizoen dat je denkt te zijn.'}</p>`:''}`;ok=!!quiz.route}
+if(k==='season'){b=head('Welk seizoen ben je?','Kies de uitslag van je kleuranalyse.')+['Lente','Zomer','Herfst','Winter'].map(g=>`<div class="grp"><h3>${g}</h3><div class="opts">${SEASONS.filter(s=>s.g===g).map(s=>`<button class="opt sea" data-season="${s.k}" aria-pressed="${quiz.season===s.k}"><span><strong>${s.e}</strong><span class="s">${s.n} · ${s.d}</span></span><span class="fan">${s.core.slice(0,5).map(c=>`<i style="background:${c.h}"></i>`).join('')}</span></button>`).join('')}</div></div>`).join('');ok=!!quiz.season}
+if(k==='gender'){b=head('Voor wie zoeken we kleding?','Dit bepaalt welke producten en pasvormen je ziet.')+ch('gender',['dames','heren','allebei'],0)}
+if(k==='style'){b=head('Welke looks zou je dragen?','Kies er een of meer. Je ziet ze in jouw kleuren.')+`<div class="looks">${Object.keys(STYLES).map(x=>lookTile(x,quiz.styles.includes(x))).join('')}</div>`;ok=quiz.styles.length>0}
+if(k==='occ'){b=head('Waarvoor kleed je je vooral?','Kies alles wat past bij je week.')+ch('occ',['Werk','Weekend','Avond uit','Sporten','Feest'],1);ok=quiz.occ.length>0}
+if(k==='fit'){b=head('Welke pasvorm draag je het liefst?','Zo kiezen we tussen getailleerd en ruim.')+ch('fit',['Getailleerd','Recht','Ruim'],0)+`<div class="field"><b>Maat</b>${ch('size',['XS','S','M','L','XL','XXL'],0)}</div>`}
+if(k==='budget'){b=head('Wat geef je meestal uit?','Per kledingstuk. We tonen de laagste prijs per artikel.')+`<div class="opts">${[['Laag','Tot €40'],['Midden','€40 tot €100'],['Hoog','Meer dan €100']].map(([v,l])=>`<button class="opt" data-q="budget" data-v="${v}" data-m="0" aria-pressed="${quiz.budget===v}"><strong>${v}</strong><span class="s">${l}</span></button>`).join('')}</div>`}
+if(k==='never'){b=head('Wat draag je nooit?','Dit laten we weg uit outfits en de shop.')+ch('never',['Rokken','Jurken','Hakken','Laarzen','Blazers','Prints'],1)}
+if(k==='basics'){b=head('Wat heb je al in je kast?','Vink je basics aan. Outfits gebruiken die eerst.')+ch('basics',['Jeans','Witte sneakers','Zwarte broek','Witte blouse of overhemd','Beige trenchcoat','Grijze trui','Zwarte enkellaarzen'],1)}
+const last=quiz.i===n-1;
+return`<div class="quiz">${b}<div class="qfoot"><button class="btn ghost" data-qnav="back">${quiz.i===0?'Annuleren':'Terug'}</button><button class="btn" data-qnav="next" ${ok?'':'disabled'}>${last?'Klaar':'Verder'}</button></div></div>`}
+
+/* ---------- outfits ---------- */
+function bestOffer(cat,hex,s){let best=null,bd=1e9;CATALOG.filter(p=>p.cat===cat&&genOk(p)&&judgeHex(p.col.h,s).v===0).forEach(p=>{const d=dE(hexLab(p.col.h),hexLab(hex))+p.offers[0].p/250;if(d<bd){bd=d;best=p}});return best}
+const genOk=p=>st.gender==='allebei'||p.gen==='u'||(st.gender==='dames'?p.gen==='d':p.gen==='h');
+const T2CAT={top:st=>st.gender==='heren'?'shirts':'blouses',knit:()=>'knit',tee:()=>'tees',pants:()=>'pants',jeans:()=>'jeans',skirt:()=>'skirts',dress:()=>'dresses',coat:()=>'coats',blazer:()=>'blazers',shoe:()=>'shoes',boot:()=>'boots'};
+const NAMES={top:['blouse','overhemd'],knit:['trui','trui'],tee:['T-shirt','T-shirt'],pants:['pantalon','pantalon'],jeans:['jeans','jeans'],skirt:['rok','rok'],dress:['jurk','jurk'],coat:['jas','jas'],blazer:['blazer','blazer'],shoe:['loafers','loafers'],boot:['laarzen','boots']};
+function buildOutfits(){const s=byK(st.season);let seed=st.seed*977+s.k.charCodeAt(0);const r=()=>(seed=seed*16807%2147483647)/2147483647;const pick=a=>a[Math.floor(r()*a.length)];
+const styles=st.styles.length?st.styles:['Casual'];const out=[];const rules=['tst','cb','na'];
+for(let i=0;i<5;i++){let set=STYLES[styles[i%styles.length]].slice();
+if(st.gender==='heren'){set=set.map(t=>t==='skirt'?'pants':t)}
+if(st.never.includes('Rokken'))set=set.map(t=>t==='skirt'?'pants':t);
+if(st.never.includes('Blazers'))set=set.map(t=>t==='blazer'?'coat':t);
+if(st.never.includes('Laarzen'))set=set.map(t=>t==='boot'?'shoe':t);
+const occ=occNow||st.occ[0]||'Werk';
+if(occ==='Avond uit'&&st.gender!=='heren'&&!st.never.includes('Jurken')&&i%2===0)set=[set[0],'dress',set[3]];
+const rule=rules[i%3];const core=s.core,neu=s.neu;let cols;
+if(rule==='tst'){const a=pick(core);const near=core.filter(c=>c!==a).sort((x,y)=>dE(hexLab(x.h),hexLab(a.h))-dE(hexLab(y.h),hexLab(a.h)));cols=[near[0],a,near[1],pick(neu)]}
+else if(rule==='cb'){const a=pick(core);const far=core.slice().sort((x,y)=>dE(hexLab(y.h),hexLab(a.h))-dE(hexLab(x.h),hexLab(a.h)));cols=[pick(neu),a,far[1],pick(neu)]}
+else{cols=[neu[1],neu[0],neu[2],neu[3]];cols[r()<.5?0:1]=pick(core)}
+if(set.length===3)cols=[cols[0],cols[1],cols[3]];
+const parts=set.map((t,j)=>{const c=cols[j];const nm=NAMES[t][st.gender==='heren'?1:0];const label=`${c.n} ${nm}`;const cat=T2CAT[t](st);return{t,c,label,cat,offer:bestOffer(cat,c.h,s)}});
+out.push({rule,parts,occ})}return out}
+const RULEN={tst:'Ton sur ton',cb:'Color blocking',na:'Neutraal met één accent'};
+function outfits(){const o=buildOutfits(),occ=occNow||st.occ[0]||'Werk';
+return`<h1 class="d h1">Outfits voor je</h1><p class="lead">${esc(st.styles.join(', '))} · pasvorm ${esc(st.fit.toLowerCase())} · budget ${esc(st.budget.toLowerCase())}</p>
+<div class="chips" style="margin-bottom:16px">${(st.occ.length?st.occ:['Werk']).map(x=>`<button class="chip" data-occ="${x}" aria-pressed="${occ===x}">${x}</button>`).join('')}</div>
+${o.map((f,i)=>`<article class="outfit"><div class="flat" style="grid-template-columns:repeat(${f.parts.length},minmax(0,1fr))">${f.parts.map(p=>svgG(p.t,p.c.h)).join('')}</div>
+<div class="body"><h3>Look ${i+1}</h3><div class="rule">${RULEN[f.rule]} · ${esc(f.occ)}</div><ul class="pieces">${f.parts.map(p=>{const has=st.have.includes(p.label);
+return`<li><span class="sw16" style="background:${p.c.h}"></span><div><div class="pname">${esc(cap(p.label))}</div><div class="pmeta">${has?'In je kast':p.offer?`${esc(p.offer.col.n)} · vanaf ${eur(p.offer.offers[0].p)} bij ${p.offer.offers[0].s}`:'Nog geen match in de shop'}</div></div>
+<div style="display:flex;gap:6px"><button class="mini" data-have="${esc(p.label)}" aria-pressed="${has}">${has?'In kast':'Heb ik'}</button>${!has&&p.offer?`<button class="mini" data-prod="${p.offer.id}">Bekijk</button>`:''}</div></li>`}).join('')}</ul></div></article>`).join('')}
+<button class="btn ghost wide" data-act="more">Nieuwe outfits</button>`}
+
+/* ---------- shop ---------- */
+function shopView(){const s=byK(st.season);const cats=CATS.filter(c=>(st.gender==='allebei'||c.gen==='u'||(st.gender==='dames'?c.gen==='d':c.gen==='h'))&&!(st.never.includes('Rokken')&&c.k==='skirts')&&!(st.never.includes('Jurken')&&c.k==='dresses')&&!(st.never.includes('Blazers')&&c.k==='blazers')&&!(st.never.includes('Laarzen')&&c.k==='boots'));
+if(!cats.find(c=>c.k===shop.cat))shop.cat=cats[0].k;
+const max={Laag:40,Midden:100,Hoog:1e9}[st.budget];const q=shop.q.trim().toLowerCase();
+let list=CATALOG.filter(p=>p.cat===shop.cat).map(p=>({p,j:judgeHex(p.col.h,s)}));
+if(q)list=CATALOG.filter(p=>genOk(p)&&(p.name.toLowerCase().includes(q)||p.col.n.toLowerCase().includes(q)||CATS.find(c=>c.k===p.cat).n.toLowerCase().includes(q))).map(p=>({p,j:judgeHex(p.col.h,s)}));
+if(shop.only)list=list.filter(x=>x.j.v<2);
+const inBudget=list.filter(x=>x.p.offers[0].p<=max);
+list=shop.sort==='price'?inBudget.sort((a,b)=>a.p.offers[0].p-b.p.offers[0].p):inBudget.sort((a,b)=>a.j.v-b.j.v||a.j.good.d-b.j.good.d);
+const shown=list.slice(0,shop.n);
+return`<h1 class="d h1">Shop in je kleuren</h1><p class="lead">Alles gefilterd op ${s.e}, binnen budget ${esc(st.budget.toLowerCase())}.</p>
+<div class="searchrow"><input class="search" id="q" type="search" placeholder="Zoek op product of kleur" value="${esc(shop.q)}" autocomplete="off"><select class="sel" id="sort" aria-label="Sorteren"><option value="match" ${shop.sort==='match'?'selected':''}>Beste match</option><option value="price" ${shop.sort==='price'?'selected':''}>Laagste prijs</option></select></div>
+<div class="chips">${cats.map(c=>`<button class="chip" data-cat="${c.k}" aria-pressed="${!q&&shop.cat===c.k}">${c.n}</button>`).join('')}</div>
+<div class="switch"><div><strong>Alleen in mijn palet</strong><div class="note" style="margin:0">${list.length} artikelen gevonden</div></div><button role="switch" aria-checked="${shop.only}" aria-label="Alleen in mijn palet" data-act="only"></button></div>
+${shown.length?`<div class="grid">${shown.map(({p,j})=>`<button class="prod" data-prod="${p.id}"><div class="img">${svgG(p.t,p.t==='jewel'?s.metal:p.col.h)}<span class="heart ${st.favs.includes(p.id)?'on':''}" data-fav="${p.id}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span></div>
+<div class="n">${esc(p.name)}</div><div class="c">${esc(p.col.n)} · <span class="tag ${VCL[j.v]}">${VERD[j.v]}</span></div><div class="p">${eur(p.offers[0].p)} <small>bij ${p.offers[0].s}${p.offers.length>1?` · ${p.offers.length} shops`:''}</small></div></button>`).join('')}</div>
+${list.length>shop.n?`<button class="btn ghost wide" style="margin-top:16px" data-act="loadmore">Meer laden</button>`:''}`
+:`<div class="empty"><strong>Niets gevonden binnen je palet en budget.</strong><p class="note">Probeer een andere categorie of zet het paletfilter uit.</p></div>`}
+<p class="disc">Kleuren op een scherm kunnen afwijken. We matchen op de kleurnaam en kleurcode die de webshop opgeeft. Dit zijn voorbeeldproducten en -prijzen; echte webshops volgen via productfeeds.</p>`}
+function prodSheet(id){const p=CATALOG.find(x=>x.id===id);if(!p)return;const s=byK(st.season),j=judgeHex(p.col.h,s);const g=st.gender==='heren'?'heren':'dames';
+openSheet(`<div class="big">${svgG(p.t,p.t==='jewel'?s.metal:p.col.h)}</div>
+<h2 class="d" style="font-size:26px;margin-top:14px">${esc(p.name)}</h2><div class="tag ${VCL[j.v]}" style="margin-top:6px">${VERD[j.v]} in ${s.e}</div>
+<div class="why"><i style="background:${p.col.h}"></i><span class="ar">→</span><i style="background:${j.good.c.h}"></i><div style="font-size:14px">De webshop noemt deze kleur <strong>${esc(p.col.n)}</strong>. Dat ligt het dichtst bij <strong>${esc(j.good.c.n)}</strong> uit jouw palet.</div></div>
+<ul class="shops">${p.offers.map((o,i)=>`<li><div><strong>${o.s}</strong>${i===0?'<div class="best">Laagste prijs</div>':''}</div><span class="pr">${eur(o.p)}</span><a class="mini ${i===0?'go':''}" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.google.com/search?tbm=shop&tbs=p_ord:p&q=${encodeURIComponent(p.name+' '+p.col.n+' '+g)}" target="_blank" rel="noopener">Naar shop</a></li>`).join('')}</ul>
+<div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-fav="${p.id}">${st.favs.includes(p.id)?'Bewaard':'Bewaren'}</button><button class="btn" style="flex:1" data-act="close">Sluiten</button></div>
+<p class="note">Voorbeeldproduct. “Naar shop” zoekt nu op Google Shopping; met productfeeds wordt dit een directe link.</p>`)}
+function openSheet(h){$('sheet').innerHTML=`<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div>`}
+const closeSheet=()=>{$('sheet').innerHTML=''};
+
+/* ---------- passport ---------- */
+const swg=(arr,cls='')=>`<div class="sw ${cls}">${arr.map(c=>`<button class="s" data-sw="${c.h}|${esc(c.n)}"><b style="background:${c.h}"></b><small>${esc(cap(c.n))}</small></button>`).join('')}</div>`;
+function paspoort(){const s=byK(st.season);return`<div class="hero"><div class="drape">${s.core.map(c=>`<i style="background:${c.h}"></i>`).join('')}</div>
+<div class="tx"><h1 class="d" style="font-size:40px">${s.e}</h1><p>${s.n} · ${s.d}</p><span class="label">${st.sample?'Voorbeeldprofiel':'Eigen opgave'}</span></div></div>
+${st.sample?`<div class="sec box" style="padding:16px"><strong>Dit is een voorbeeld.</strong><p class="note" style="margin:4px 0 12px">Vul de vragenlijst in voor je eigen paspoort, outfits en shop.</p><button class="btn" data-act="quiz">Start de vragenlijst</button></div>`:''}
+<div class="sec"><h2>Jouw kleuren</h2>${swg(s.core)}<p class="note">Tik op een kleur om hem schermvullend naast een kledingstuk te houden.</p></div>
+<div class="sec"><h2>Neutrale basis</h2>${swg(s.neu)}</div>
+<div class="sec"><h2>Liever vermijden</h2>${swg(s.avo,'avoid')}</div>
+<div class="sec"><h2>Make-up</h2><div class="field" style="margin-top:0"><b style="font-weight:600;color:var(--muted);font-size:14px">Lippen</b><div class="dots">${s.lip.map(c=>`<div style="background:${c}"></div>`).join('')}</div></div>
+<div class="field"><b style="font-weight:600;color:var(--muted);font-size:14px">Blush</b><div class="dots">${s.blu.map(c=>`<div style="background:${c}"></div>`).join('')}</div></div>
+<div class="field"><b style="font-weight:600;color:var(--muted);font-size:14px">Oogschaduw</b><div class="dots">${s.neu.slice(1).map(c=>`<div style="background:${c.h}"></div>`).join('')}</div></div></div>
+<div class="sec row2"><div class="box"><b>Sieraden</b>${esc(s.m)}</div><div class="box"><b>Haar</b>${esc(s.hair)}</div></div>
+<p class="note">De paletten zijn een eerste versie en worden nog gecontroleerd door een kleuranalist.</p>`}
+
+/* ---------- check ---------- */
+function check(){return`<div class="check"><h1 class="d h1">Winkelcheck</h1><p class="lead">Fotografeer een kledingstuk met een wit papiertje ernaast. Tik eerst op het papier, daarna op de stof.</p>
+<label class="drop" id="drop" for="file"><div><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">${ICON.check}</svg><div style="font-weight:700;margin-top:8px">Foto maken of kiezen</div><div class="note">Werkt met de camera van je telefoon</div></div></label>
+<input type="file" id="file" accept="image/*" capture="environment" hidden><canvas id="cv" hidden></canvas>
+<div class="chips wrap" id="modes" hidden style="margin-top:12px"><button class="chip" data-mode="wit">1. Wit papier</button><button class="chip" data-mode="stof">2. De stof</button><button class="chip" data-act="newpic">Nieuwe foto</button></div><div id="out"></div></div>`}
+function initCheck(){const f=$('file'),cv=$('cv');if(!f)return;
+f.onchange=()=>{const file=f.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{img=im;wb=null;mode='wit';drawImg()};im.src=r.result};r.readAsDataURL(file)};
+cv.onclick=e=>{const b=cv.getBoundingClientRect(),x=Math.round((e.clientX-b.left)*cv.width/b.width),y=Math.round((e.clientY-b.top)*cv.height/b.height);const d=cv.getContext('2d').getImageData(Math.max(0,x-4),Math.max(0,y-4),9,9).data;let r=0,g=0,bl=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];bl+=d[i+2];n++}r/=n;g/=n;bl/=n;
+if(mode==='wit'){wb=[r,g,bl];mode='stof';drawImg();$('out').innerHTML='<p class="note">Wit vastgelegd. Tik nu op de stof.</p>'}else judgePix(r,g,bl)};if(img)drawImg()}
+function drawImg(){const cv=$('cv');if(!cv||!img)return;const W=Math.min(1000,img.width),H=Math.round(img.height*W/img.width);cv.width=W;cv.height=H;cv.getContext('2d').drawImage(img,0,0,W,H);cv.hidden=false;$('drop').hidden=true;$('modes').hidden=false;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))}
+function judgePix(r,g,b){if(wb){r=Math.min(255,r*255/wb[0]);g=Math.min(255,g*255/wb[1]);b=Math.min(255,b*255/wb[2])}const hex='#'+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');const s=byK(st.season),j=judgeHex(hex,s);
+const t=[`Ligt dicht bij ${j.good.c.n} uit je palet.`,`In de buurt van ${j.good.c.n}. Houd het in daglicht bij je gezicht.`,j.bad.d<j.good.d?`Lijkt op ${j.bad.c.n}, een kleur die je liever vermijdt.`:`Ver van je palet. Dichtstbij is ${j.good.c.n}.`][j.v];
+$('out').innerHTML=`<div class="res"><div class="c" style="background:${hex}"></div><div><div class="verdict ${VCL[j.v]}">${VERD[j.v]}</div><div>${esc(t)}</div>${wb?'':'<p class="note">Tik eerst op wit papier voor een betrouwbaarder resultaat.</p>'}</div></div>`}
+
+/* ---------- profile ---------- */
+function profiel(){const s=byK(st.season);const rows=[['season','Seizoen',s.e],['gender','Kleding voor',cap(st.gender)],['style','Stijl',st.styles.join(', ')],['occ','Gelegenheden',st.occ.join(', ')],['fit','Pasvorm en maat',st.fit+', '+st.size],['budget','Budget',st.budget],['never','Draag ik nooit',st.never.join(', ')||'Niets'],['basics','In mijn kast',(st.basics.length+st.have.length)+' stuks']];
+const favs=CATALOG.filter(p=>st.favs.includes(p.id));
+return`<h1 class="d h1">Profiel</h1><p class="lead">${st.sample?'Voorbeeldprofiel':'Je antwoorden. Tik om aan te passen.'}</p>
+<div class="list">${rows.map(([k,l,v])=>`<button data-edit="${k}"><strong style="font-weight:500">${l}</strong><span>${esc(v)}</span></button>`).join('')}</div>
+<div class="sec"><h2>Bewaard (${favs.length})</h2>${favs.length?`<div class="grid">${favs.map(p=>`<button class="prod" data-prod="${p.id}"><div class="img">${svgG(p.t,p.t==='jewel'?s.metal:p.col.h)}</div><div class="n">${esc(p.name)}</div><div class="p">${eur(p.offers[0].p)}</div></button>`).join('')}</div>`:'<p class="note">Tik het hartje bij een product in de shop.</p>'}</div>
+<div class="sec box" style="padding:16px"><strong>Code van je analist</strong><p class="note" style="margin:4px 0 0">Koppelen met een aangesloten analist komt in een volgende versie.</p></div>
+<div class="sec"><button class="btn ghost wide" data-act="reset">Alles wissen en opnieuw beginnen</button></div>`}
+
+/* ---------- render ---------- */
+function render(){const s=byK(st.season);$('who').textContent=st.sample?'Voorbeeld':s.e;
+$('tabs').style.display=quiz?'none':'grid';
+$('tabs').innerHTML=[['outfits','Outfits'],['shop','Shop'],['paspoort','Paspoort'],['check','Check'],['profiel','Profiel']].map(([k,l])=>`<button data-tab="${k}" aria-current="${!quiz&&tab===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>${l}</button>`).join('');
+if(quiz){V.innerHTML=quiz.busy?`<div class="busy"><div><div class="fan">${byK(quiz.season).core.slice(0,8).map((c,i)=>`<i style="background:${c.h};animation-delay:${i*.1}s"></i>`).join('')}</div><h1 class="d" style="font-size:28px">We stellen je outfits samen</h1><p class="lead">In ${byK(quiz.season).e}, voor ${esc(quiz.styles.join(' en ').toLowerCase())}.</p></div></div>`:qStep();return}
+V.innerHTML={outfits,shop:shopView,paspoort,check,profiel}[tab]();if(tab==='check')initCheck();
+const q=$('q');if(q){q.oninput=()=>{shop.q=q.value;shop.n=12;const pos=q.selectionStart;render();const n=$('q');n.focus();n.setSelectionRange(pos,pos)}}
+const so=$('sort');if(so)so.onchange=()=>{shop.sort=so.value;render()}}
+function startQuiz(i){quiz={i:i||0,route:st.sample?null:'self',season:st.season,gender:st.gender,styles:st.styles.slice(),occ:st.occ.slice(),fit:st.fit,budget:st.budget,size:st.size,never:st.never.slice(),basics:st.basics.slice(),only:i!=null};render();window.scrollTo(0,0)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-fav],[data-act]');if(!t)return;const d=t.dataset;
+if(d.fav){e.stopPropagation();const i=st.favs.indexOf(d.fav);i<0?st.favs.push(d.fav):st.favs.splice(i,1);save();const open=$('sheet').innerHTML;render();if(open)prodSheet(d.fav);return}
+if(d.tab){tab=d.tab;render();window.scrollTo(0,0);return}
+if(d.act==='close'){closeSheet();return}
+if(d.prod){prodSheet(d.prod);return}
+if(d.sw){const[h,n]=d.sw.split('|');openSheet(`<div style="height:46vh;border-radius:14px;background:${h}"></div><h2 class="d" style="font-size:26px;margin-top:14px">${esc(cap(n))}</h2><p class="note">Houd je telefoon naast de stof om te vergelijken. Zet je scherm op volle helderheid.</p><button class="btn wide" style="margin-top:14px" data-act="close">Sluiten</button>`);return}
+if(d.act==='quiz'){startQuiz();return}
+if(d.edit){startQuiz(STEPS.indexOf(d.edit==='season'?'season':d.edit));return}
+if(quiz){
+if(d.route){quiz.route=d.route;render();return}
+if(d.season){quiz.season=d.season;render();return}
+if(d.style){const i=quiz.styles.indexOf(d.style);i<0?quiz.styles.push(d.style):quiz.styles.splice(i,1);render();return}
+if(d.q){if(d.m==='1'){const a=quiz[d.q],i=a.indexOf(d.v);i<0?a.push(d.v):a.splice(i,1)}else quiz[d.q]=d.v;render();return}
+if(d.qnav==='back'){if(quiz.only||quiz.i===0){quiz=null}else quiz.i--;render();window.scrollTo(0,0);return}
+if(d.qnav==='next'){if(quiz.only||quiz.i===STEPS.length-1){const fin=()=>{Object.assign(st,{season:quiz.season,gender:quiz.gender,styles:quiz.styles,occ:quiz.occ,fit:quiz.fit,budget:quiz.budget,size:quiz.size,never:quiz.never,basics:quiz.basics,sample:false});save();quiz=null;tab=tab==='profiel'?'profiel':'outfits';occNow=null;render();window.scrollTo(0,0)};
+if(quiz.only){fin()}else{quiz.busy=true;render();setTimeout(fin,1400)}}else{quiz.i++;render();window.scrollTo(0,0)}return}}
+if(d.occ){occNow=d.occ;render();return}
+if(d.have){const i=st.have.indexOf(d.have);i<0?st.have.push(d.have):st.have.splice(i,1);save();render();return}
+if(d.act==='more'){st.seed++;save();render();return}
+if(d.cat){shop.cat=d.cat;shop.q='';shop.n=12;render();return}
+if(d.act==='only'){shop.only=!shop.only;shop.n=12;render();return}
+if(d.act==='loadmore'){shop.n+=12;render();return}
+if(d.mode){mode=d.mode;drawImg();return}
+if(d.act==='newpic'){img=null;wb=null;render();return}
+if(d.act==='reset'){st=JSON.parse(JSON.stringify(DEF));save();tab='outfits';render();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+render();
+}
+</script>
+</body>
+</html>
